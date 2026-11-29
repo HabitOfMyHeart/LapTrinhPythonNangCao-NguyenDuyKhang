@@ -1,0 +1,443 @@
+PAGE 1
+1  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+ 
+TRƯỜNG ĐẠI HỌC VĂN LANG 
+KHOA CÔNG NGHỆ THÔNG TIN 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BÁO CÁO ĐỒ ÁN MÔN HỌC 
+LẬP TRÌNH PYTHON NÂNG CAO 
+Mã học phần: 71ITSE31003 – Nhóm lớp: 261_71ITSE31003_01 
+ 
+ĐỀ TÀI: 
+TECHHUB LEARNING — XÂY DỰNG HỆ THỐNG CHIA SẺ 
+VÀ QUẢN LÝ HỌC LIỆU CÔNG NGHỆ THÔNG TIN BẰNG 
+PYTHON FLASK VÀ MYSQL 
+ 
+Giảng viên hướng dẫn: Ths Nguyễn Thị Mỹ Linh 
+Nhóm thực hiện: 2 sinh viên 
+ 
+STT MSSV Họ và tên Nhiệm vụ chính 
+1 2374802010212 Nguyễn Duy Khang Kiến trúc Flask, MySQL, 
+API, AI/RAG, Docker, kiểm 
+thử 
+2 2174802010146 Nguyễn Hoàng Phúc 
+Nguyên 
+Jinja2, Flask-WTF, kiểm 
+duyệt, thống kê, báo cáo 
+ 
+TP. Hồ Chí Minh, tháng 11 năm 2026 
+ 
+
+
+PAGE 2
+2  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+NHẬN XÉT VÀ ĐÁNH GIÁ CỦA GIẢNG VIÊN 
+...........................................................................................................................................
+..... 
+...........................................................................................................................................
+..... 
+...........................................................................................................................................
+..... 
+...........................................................................................................................................
+..... 
+ 
+Bảng đánh giá theo Rubric của học phần 
+CLO Nội dung đánh giá Trọng số Điểm 
+CLO2 Thiết kế và xây dựng ứng dụng web 
+Flask: template, form, database, email 
+50%  
+CLO3 Lập trình mạng: urllib, API key, 
+JSON/XML, lập trình mạng Internet 
+10%  
+CLO4 Sử dụng thành thạo thư viện Python 
+(Flask, flask-wtf, urllib, json, ...) 
+20%  
+CLO5 Kỹ năng viết báo cáo, module hóa code, 
+cấu trúc rõ ràng, dễ bảo trì 
+10%  
+CLO6 Thái độ nghiêm túc, chủ động trong 
+thực hiện và trình bày đồ án 
+10%  
+ Tổng điểm 100%  
+ 
+
+PAGE 3
+3  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+MỤC LỤC 
+1. GIỚI THIỆU ĐỀ TÀI .................................................................................................. 4 
+1.1. Mô tả bài toán ....................................................................................................... 4 
+1.2. Mục tiêu và phạm vi ............................................................................................. 4 
+1.3. Công nghệ sử dụng ............................................................................................... 4 
+1.4. Phân công công việc trong nhóm ......................................................................... 4 
+2. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG ................................................................. 5 
+2.1. Chức năng của hệ thống ....................................................................................... 5 
+2.2. Thiết kế cơ sở dữ liệu ........................................................................................... 5 
+2.3. Thiết kế giao diện ................................................................................................. 6 
+3. XÂY DỰNG ỨNG DỤNG VỚI FLASK ................................................................... 7 
+3.1. Môi trường và cấu trúc dự án ............................................................................... 7 
+3.2. Routes và xử lý nghiệp vụ .................................................................................... 7 
+3.3. Templates với Jinja2 ............................................................................................. 7 
+3.4. Web Forms với Flask-WTF .................................................................................. 8 
+3.5. Cơ sở dữ liệu với Flask-SQLAlchemy ................................................................. 8 
+3.6. Gửi email với Flask-Mail ..................................................................................... 8 
+3.7. Lập trình mạng và tích hợp API ........................................................................... 8 
+3.8. Chức năng mở rộng của nhóm ............................................................................. 9 
+4. KẾT QUẢ VÀ KIỂM THỬ ...................................................................................... 10 
+4.1. Kết quả giao diện ................................................................................................ 10 
+4.2. Kiểm thử chức năng ........................................................................................... 12 
+5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN ................................................................ 13 
+TÀI LIỆU THAM KHẢO ............................................................................................. 14 
+PHỤ LỤC ...................................................................................................................... 14 
+ 
+ 
+
+PAGE 4
+4  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+1. GIỚI THIỆU ĐỀ TÀI 
+1.1. Mô tả bài toán 
+TechHub Learning giải quyết tình trạng học liệu CNTT phân tán trong nhiều nhóm trao 
+đổi. Sinh viên cần tìm nhanh tài liệu theo môn/định dạng, người chia sẻ cần gợi ý thẻ/tóm 
+tắt thuận tiện, còn kiểm duyệt viên cần sàng lọc chất lượng trước khi công khai và  hỏi 
+đáp AI có nguồn. 
+1.2. Mục tiêu và phạm vi 
+• Chức năng cốt lõi [1]: đăng ký/đăng nhập, phân quyền, CRUD bài viết/học liệu, tìm 
+kiếm, lọc, phân trang, biểu mẫu Flask-WTF (CSRF), khôi phục mật khẩu Flask-Mail 
+và REST API. 
+• Chức năng mở rộng:  kiểm duyệt tệp PDF/DOCX/PPTX kèm lọc tự động sơ cấp, 
+Dashboard Chart.js/CSV/PNG Matplotlib, trợ lý AI RAG (MMR, 
+OpenRouter/Ollama/Gemini), gợi ý thẻ/tóm tắt và đóng gói Docker Compose. Phạm 
+vi: demo Windows/Docker cục bộ; chưa hỗ trợ thanh toán/OCR. 
+1.3. Công nghệ sử dụng 
+• Backend, CSDL & triển khai: Python 3.13, Flask 3.1.3, Flask-SQLAlchemy 3.1.1, 
+Alembic, MySQL 8.0 (PyMySQL), Flask-Login, Flask-WTF, Flask-Mail, Waitress, 
+pytest, Docker Compose [2]. 
+• Giao diện, tệp & mạng:  Jinja2, Bootstrap 5.3.3, Chart.js 4.4.8, Matplotlib 3.11 
+(Agg), Markdown/bleach, pypdf/python -docx/python-pptx, requests, 
+xml.etree.ElementTree và socket. 
+1.4. Phân công công việc trong nhóm 
+• Nguyễn Duy Khang (2374802010212 – 50%): Factory/7 Blueprint, MySQL 16 
+bảng, REST API, AI RAG (MMR, OpenRouter/Ollama/Gemini, gợi ý thẻ, lọc tự 
+động), Docker và kiểm thử pytest. 
+• Nguyễn Hoàng Phúc Nguyên (2174802010146 – 50%): Giao diện Jinja2/Bootstrap, 
+Flask-WTF, xác thực tệp PDF/DOCX/PPTX, luồng kiểm duyệt/audit, Dashboard 
+(Chart.js, CSV/PNG) và báo cáo. 
+
+PAGE 5
+5  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+2. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG 
+2.1. Chức năng của hệ thống 
+• Khách (Guest): xem, tìm kiếm, lọc theo môn học/thẻ, phân trang và tải học liệu đã 
+duyệt. 
+• Thành viên (User): quản lý hồ sơ, CRUD bài viết/học liệu kèm gợi ý thẻ & tóm tắt 
+AI, bookmark, bình luận (qua bộ lọc tự động sơ cấp) và hỏi đáp trợ lý AI trên nguồn 
+đã duyệt. 
+• Kiểm duyệt viên (Moderator): xem nhãn kiểm duyệt tự động sơ bộ, duyệt/từ chối/ẩn 
+học liệu hoặc bình luận và tra cứu nhật ký kiểm duyệt. 
+• Quản trị viên (Admin):  quản lý tài khoản/vai trò, môn học, chuyên mục, thống kê 
+toàn hệ thống (Chart.js, CSV/PNG) và kiểm tra kết nối TCP tới MySQL/SMTP. 
+ 
+Hình 2.1. Vai trò và nhóm chức năng (file chỉnh sửa: usecase.drawio). 
+2.2. Thiết kế cơ sở dữ liệu 
+CSDL gồm 16 bảng nghiệp vụ (14 bảng lõi, ai_chunks và ai_quotas) cùng 
+alembic_version với đầy đủ ràng buộc PK/FK, UNIQUE và CHECK chạy trực tiếp trên 
+MySQL 8: 
+• Quan hệ chính: Role–User (1–n), User–Resource (1–n), Resource–ResourceFile (1–
+1) và Resource–Tag (n–n qua bảng trung gian resource_tags có khóa chính ghép). 
+• Dữ liệu AI: bảng ai_chunks lưu đoạn văn bản đã duyệt gắn khóa ngoại resource; bảng 
+ai_quotas chỉ lưu bộ đếm hạn mức theo người dùng/ngày, không lưu lịch sử hội thoại. 
+• Sơ đồ ERD:  Hình 2.2 minh họa tổng quan 16 bảng; chi tiết lưu tại 
+database/erd.drawio và erd.mmd. 
+
+
+PAGE 6
+6  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+ 
+Hình 2.2. Tổng quan 16 bảng; cột/FK đầy đủ ở phụ lục dữ liệu. 
+Bảng 2.1. Mô tả các bảng dữ liệu (model SQLAlchemy) 
+Model/Bảng Cột chính Khóa Quan hệ / ghi chú 
+Role, User id; role_id; username, 
+email 
+PK/FK; 
+unique 
+Role 1–n User 
+Subject, 
+Category 
+id, name, slug PK; unique 1–n Post / Resource 
+Post, Resource author/owner_id; status PK/FK Nội dung và phân quyền 
+ResourceFile resource_id; 
+stored_name 
+FK unique 1–1 Resource 
+Tag, 
+ResourceTag 
+resource_id, tag_id PK ghép / FK N–N học liệu – thẻ 
+Bookmark, 
+Comment 
+user_id; đích nội dung PK/FK; 
+CHECK 
+Lưu và bình luận 
+AiChunk, 
+AiQuota 
+resource_id; revision; 
+key 
+PK/FK; 
+unique 
+Truy hồi RAG và hạn mức 
+Download, 
+ModerationLog, 
+ApiToken 
+resource/user_id; 
+token_hash 
+PK/FK; 
+unique 
+Lượt tải, audit, xác thực API 
+2.3. Thiết kế giao diện 
+Luồng chính: Trang chủ → thư viện học liệu (tìm/lọc/phân trang) → chi tiết/tải tệp; 
+đăng nhập → Dashboard cá nhân → chia sẻ học liệu (kèm nút gợi ý thẻ & tóm tắt) → 
+hàng chờ kiểm duyệt và Trợ lý AI đa nhà cung cấp. Template base.html dùng kế thừa 
+block và macro tái sử dụng cho form, thẻ học liệu, bình luận, phân trang; giao diện 
+responsive tốt trên desktop và di động 390px (xem ảnh thực tế tại mục 4.1). 
+
+
+PAGE 7
+7  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+3. XÂY DỰNG ỨNG DỤNG VỚI FLASK 
+Phần triển khai bám sát nội dung thực hành Flask chương 1–7 [2] kết hợp lập trình mạng, 
+AI RAG và đóng gói container theo đúng nghiệp vụ chia sẻ học liệu TechHub. 
+3.1. Môi trường và cấu trúc dự án 
+Khởi tạo môi trường chuẩn hóa cho cả máy Windows cục bộ và container Docker: 
+• Chạy cục bộ: tạo venv, cài requirements.txt, cấu hình .env, chạy flask --app wsgi db 
+upgrade và seed -demo; MySQL chạy instance riêng tại 127.0.0.1:13307 
+(.local/mysql-data). 
+• Chạy Docker: Dockerfile (python:3.13-slim, user non-root, healthcheck) và docker-
+compose.yml dựng đồng bộ MySQL 8.0, Waitress và tùy chọn Ollama ( --profile ai-
+local). 
+• Kiến trúc thư mục:  mô hình Large Application Structure gồm app/ (create_app, 
+models, forms, 7 Blueprint auth/main/resources/posts/admin/api/ai, services/, 
+templates/static), tách riêng migrations/, tests/, scripts/, database/ và docs/. Runtime 
+dùng MySQL; SQLite chỉ cho test. 
+3.2. Routes và xử lý nghiệp vụ 
+• Phân quyền & xác thực:  route HTML dùng Flask -Login session với 
+@login_required và @require_role; REST API dùng Bearer token ngẫu nhiên (lưu 
+băm SHA-256, hạn 1 giờ, thu hồi ngay qua session_version). 
+• Quy trình trạng thái: tải lên → pending (chỉ chủ sở hữu/kiểm duyệt xem được) → 
+approve/reject; sửa metadata học liệu approved tự chuyển về pending; duyệt khóa 
+hàng (with_for_update) và ghi audit. 
+3.3. Templates với Jinja2 
+Jinja2 truyền dữ liệu model và đối tượng phân trang với cơ chế autoescape chống XSS; 
+chỉ nội dung Markdown đã làm sạch bằng bleach mới dùng bộ lọc safe. Macro hiển thị 
+lỗi sát từng trường và giữ bộ lọc khi chuyển trang. Bootstrap 5.3.3 và Chart.js 4.4.8 đóng 
+gói cục bộ kèm giấy phép; Dashboard xuất CSV UTF -8 BOM và PNG Matplotlib từ 
+cùng nguồn số liệu theo phạm vi quyền. 
+
+PAGE 8
+8  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+3.4. Web Forms với Flask-WTF 
+Các lớp biểu mẫu kế thừa FlaskForm: RegisterForm kiểm tra username, email, mật khẩu 
+tối thiểu 10 ký tự; ResourceForm và PostForm xác thực metadata, tệp nhị phân thực và 
+tích hợp nút gợi ý thẻ/tóm tắt qua CSRF. Mọi thao tác HTML thay đổi trạng thái đều 
+bật CSRF; Blueprint API miễn CSRF riêng vì xác thực Bearer token. Các trường role, 
+status và owner_id không nhận từ input công khai. 
+3.5. Cơ sở dữ liệu với Flask-SQLAlchemy 
+Tầng dữ liệu sử dụng SQLAlchemy 2.x với truy vấn select bind parameter chống SQL 
+injection và 3 migration Alembic (14 bảng lõi, MEDIUMTEXT cho bài viết Unicode 
+dài, ai_chunks/ai_quotas): 
+• Toàn vẹn nghiệp vụ: xóa học liệu là xóa mềm kèm unlink tệp vật lý; xóa bài viết tự 
+dọn bình luận; xóa danh mục đang dùng bị FK chặn; seed -demo idempotent tạo 12 
+học liệu và 4 bài viết. 
+• Đồng bộ chỉ mục AI:  duyệt (approve) tự động trích xuất và lập chỉ mục đoạn văn 
+bản; sửa, ẩn hoặc xóa học liệu sẽ gỡ ngay chỉ mục AI trong cùng transaction. 
+3.6. Gửi email với Flask-Mail 
+Luồng quên mật khẩu ký token bằng itsdangerous chứa user id và băm password_hash 
+(hạn 30 phút, dùng một lần), đồng thời tăng session_version để thu hồi phiên và API 
+token cũ. Flask-Mail tạo email văn bản và HTML; chế độ MAIL_BACKEND=console 
+in liên kết khôi phục ra terminal để demo offline kèm kiểm thử record_messages. Đã 
+chuẩn bị cấu hình SMTP qua .env nhưng chưa gửi SMTP thực. 
+3.7. Lập trình mạng và tích hợp API 
+• REST API nội bộ (/api/v1):  chuẩn hóa JSON {data, meta} và {error}, hỗ trợ 
+GET/POST/PATCH/DELETE đúng mã HTTP (200, 201, 204, 400, 401, 403, 404, 
+409, 413); scripts/demo_http_client.py dùng requests kiểm chứng 26 bước 
+HTTP/JSON thực tế và ẩn token trong log [3]. 
+• Tích hợp API LLM đa nhà cung cấp:  gọi HTTPS có API key tới OpenRouter 
+(OPENROUTER_API_KEY, chỉ openrouter/free) và Gemini API 
+(GEMINI_API_KEY, chuẩn OpenAI -compatible) qua requests có timeout và giới 
+hạn phản hồi; hỗ trợ HTTP cục bộ tới Ollama kèm danh sách host an toàn (127.0.0.1, 
+localhost, ollama) chống SSRF. 
+
+PAGE 9
+9  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+• Phân tích XML & kiểm tra TCP: dùng xml.etree.ElementTree xác thực XML trong 
+gói OOXML (DOCX/PPTX) và thư viện socket kiểm tra kết nối TCP tới 
+MySQL/SMTP cấu hình sẵn (timeout 2 giây). 
+3.8. Chức năng mở rộng của nhóm 
+Nhóm phát triển các chức năng mở rộng bám sát nghiệp vụ học liệu và thực tiễn triển 
+khai: 
+• Kiểm duyệt tệp và lọc nội dung tự động sơ cấp:  lưu tệp UUID ngoài static/, kiểm 
+tra magic bytes PDF và cấu trúc ZIP/XML OOXML (giới hạn 10 MB, chặn path 
+traversal/zip-bomb/macro). Module app/ai/moderation.py tự động sàng lọc bình luận 
+(chặn SPAM, TOXIC, PROMPT_INJECTION, PRIVATE_INFO như 
+SĐT/CCCD/email) và hiển thị nhãn cảnh báo sơ bộ cho kiểm duyệt viên. 
+• Dashboard phân quyền và xuất báo cáo: tổng hợp số liệu theo vai trò bằng Chart.js 
+4.4.8, xuất CSV UTF -8 BOM (vô hiệu hóa công thức bảng tính) và ảnh PNG 
+1800×750 từ Matplotlib Agg. 
+• Trợ lý AI RAG nâng cao với MMR Reranking: trích xuất học liệu approved thành 
+đoạn 850 ký tự (overlap 120) [4], truy hồi BM25 bỏ dấu tiếng Việt kết hợp xếp hạng 
+lại đa dạng MMR (AI_MMR_LAMBDA=0,7, cosine tần suất từ thuần Python) giúp 
+tránh trùng nguồn mà vẫn đạt Hit@3 = 1,0 và MRR@3 = 1,0 trên 12 câu kiểm định. 
+Kiểm tra trích dẫn [1]..[n], xác minh lại quyền công khai sau khi gọi LLM và gắn 
+nhãn Ngoài học liệu cho câu hỏi kiến thức chung. 
+• Đa nhà cung cấp LLM & ngữ cảnh nhiều lượt:  hỗ trợ OpenRouter Free 
+(openrouter/free), Ollama cục bộ offline (qwen2.5:1.5b/3b, không cần consent đám 
+mây, chống SSRF), Gemini API (gemini -2.5-flash) và demo offline; truyền tối đa 4 
+lượt ngữ cảnh phía trình duyệt cô lập theo từng tài khoản (sessionStorage), không lưu 
+lịch sử vào CSDL. Đã gọi thực cả 3 nhà cung cấp HTTP 200. 
+• Trợ lý gợi ý thẻ và tóm tắt nội dung (/ai/suggest):  trích xuất từ khóa và tóm tắt tự 
+động 100% offline ngay trên biểu mẫu chia sẻ học liệu và bài viết, có bảo vệ CSRF. 
+• Đóng gói triển khai Docker:  Dockerfile tối giản kèm healthcheck /api/v1/health, 
+entrypoint chờ MySQL/chạy migration và docker-compose.yml hỗ trợ triển khai một 
+lệnh kèm profile Ollama. 
+
+PAGE 10
+10  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+4. KẾT QUẢ VÀ KIỂM THỬ 
+4.1. Kết quả giao diện 
+Các hình dưới đây chụp trực tiếp từ ứng dụng TechHub Learning chạy với MySQL 8 
+trên localhost (không dựng mẫu), không lộ mật khẩu/token; trọn bộ 11 ảnh desktop và 
+di động 390px lưu tại docs/report/screenshots. 
+ 
+Hình 4.1. Trang chủ và thống kê công khai. 
+ 
+Hình 4.2. Đăng nhập với Flask-WTF và CSRF. 
+ 
+Hình 4.3. Lọc thẻ Python và phân trang.  Hình 4.4. Biểu mẫu chia sẻ kèm gợi ý AI. 
+
+
+PAGE 11
+11  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+ 
+ 
+Hình 4.5. Dashboard thống kê Chart.js và xuất 
+CSV/PNG Matplotlib. 
+ 
+Hình 4.6. Trợ lý AI đa nhà cung cấp (chế độ 
+demo kèm nguồn). 
+Ghi chú: Hình 4.4 minh họa nút Gợi ý thẻ & tóm tắt offline (/ai/suggest); Hình 4.6 minh họa 
+Trợ lý AI đa nhà cung cấp ở chế độ demo có trích dẫn và liên kết nguồn xác thực (sau lọc 
+nhiễu BM25). Minh chứng gọi OpenRouter thực (HTTP 200) tách riêng tại docs/evidence/ai-
+live.json. 
+
+
+PAGE 12
+12  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+4.2. Kiểm thử chức năng 
+• Kiểm thử tự động pytest:  đạt 204/204 ca trên SQLite và 204/204 ca trên MySQL 
+8.0.46 (0 lỗi, 0 bỏ qua), độ phủ 93,70% (2023/2159 dòng); gồm 100 ca AI, 25 ca UI, 
+8 ca CSV/PNG và 7 ca Docker. 
+• Kiểm chứng thực tế: HTTP đạt 26/26 bước; Chrome E2E 41 lượt desktop/390px 0 
+lỗi (giữ trang, cô lập tài khoản); eval 12 câu Hit@3=1,0, MRR@3=1,0; gọi thực 
+OpenRouter/Gemini/Ollama 200; ZIP PASS. 
+Bảng 4.1. Kết quả kiểm thử chức năng 
+TT Chức năng / kịch 
+bản 
+Dữ liệu thử Kết quả Đánh giá 
+1 Đăng ký, gán role role_id=admin Mặc định 
+user; thực tế 
+user 
+Đạt 
+2 Tệp sai định dạng fake.pdf, ../escape.pdf Chặn 400; 
+thực tế 400 
+Đạt 
+3 Tải tệp chờ duyệt Khách truy cập pending Trả 404; thực 
+tế 404 
+Đạt 
+4 Duyệt rồi sửa lại Approve → PATCH Quay về 
+pending; 
+khách 404 
+Đạt 
+5 Khôi phục mật khẩu Token hợp lệ / dùng lại Dùng một lần; 
+sau đó chặn 
+Đạt 
+6 HTTP REST CRUD GET/POST/PATCH/DELETE 200 / 201 / 
+200 / 204 
+Đạt 
+7 RAG / quota / AJAX Pending; consent; quota Không lộ 
+private; 400 / 
+429 
+Đạt 
+8 OpenRouter miễn phí Câu hỏi về CSRF HTTP 200; 
+nguồn 
+/resources/3 
+Đạt live 
+9 Xuất CSV / PNG Phạm vi quyền, công thức Đúng quyền; 
+PNG 
+1800×750 
+Đạt 
+10 MMR / Gợi ý / Lọc / 
+Multi-LLM / Docker 
+/ai/suggest; spam/PII; 
+Ollama/Gemini; Dockerfile 
+Hit@3=1,0; 
+chặn 400; 
+SSRF ok; 54 
+ca mới 
+Đạt 
+
+PAGE 13
+13  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN 
+Đồ án đã hoàn thành đầy đủ yêu cầu cốt lõi của học phần với Python Flask và MySQL: 
+quản lý tài khoản/phân quyền, CRUD bài viết và học liệu, tìm kiếm/lọc/phân trang, 
+Flask-WTF bảo vệ CSRF, Alembic migration, Flask-Mail khôi phục mật khẩu (console 
+cục bộ) và REST API JSON. 
+• Giá trị mở rộng đạt được: hoàn thiện đồng bộ kiểm duyệt tệp nhị phân, lọc nội dung 
+tự động sơ cấp, Dashboard xuất CSV/PNG Matplotlib, trợ lý AI RAG tích hợp MMR 
+Reranking, đa nhà cung cấp LLM (OpenRouter Free, Ollama cục bộ, Gemini API), 
+gợi ý thẻ/tóm tắt (/ai/suggest) và đóng gói  Docker Compose. Hệ thống đạt 204/204 
+ca kiểm thử trên cả SQLite và MySQL 8.0.46 với độ phủ mã nguồn 93,70%. 
+• Bài học kinh nghiệm:  nhóm làm chủ kiến trúc Application Factory/Blueprint, tách 
+tầng dịch vụ, bảo mật web (CSRF, XSS, kiểm tra tệp nhị phân, chống SSRF, băm 
+mật khẩu/token), thiết kế pipeline RAG an toàn và kiểm thử tự động song song hai 
+hệ quản trị CSDL. 
+• Hạn chế còn tồn tại:  gửi email mới xác minh ở chế độ console cục bộ (chưa kiểm 
+chứng SMTP thực ra Internet); chưa hỗ trợ OCR cho PDF dạng ảnh scan; truy hồi 
+BM25+MMR chưa có embedding ngữ nghĩa và chưa lưu hội thoại AI dài hạn trên 
+CSDL; chưa triển khai HTTPS thực tế hoặc quét virus tệp. 
+• Hướng phát triển:  (1) cấu hình HTTPS reverse proxy, SMTP sản xuất và sao lưu 
+CSDL định kỳ; (2) kết hợp truy hồi ngữ nghĩa đa ngôn ngữ (vector embedding) và 
+quản lý phiên hội thoại; (3) mở rộng quy trình báo cáo vi phạm và khảo sát trải 
+nghiệm thực tế từ sinh viên. 
+
+PAGE 14
+14  |  Biên soạn: Nguyễn Thị Mỹ Linh 
+TÀI LIỆU THAM KHẢO 
+Tài liệu tham khảo theo chuẩn IEEE, đối chiếu chi tiết tại docs/SOURCE_AUDIT.md. 
+[1] N. T. M. Linh, “Mẫu báo cáo đồ án Lập trình Python nâng cao,” tài liệu học phần 
+71ITSE31003, tệp DOCX do giảng viên cung cấp, đối chiếu ngày 26/10/2026. 
+[2] N. T. M. Linh, “Flask chương 1–7: Web Forms, Databases, Email, Large Application 
+Structure,” tài liệu HTML và slide môn học, đối chiếu các phần liên quan ngày 
+26/10/2026. 
+[3] “Python Network Programming,” chương 9, SlideBaiGiang_Python_NangCao: 
+HTTP, requests, REST và JSON, tài liệu học phần, đối chiếu ngày 26/10/2026. 
+[4] N. T. M. Linh, “Microblog nâng cao – Tích hợp LLM và RAG,” tài liệu HTML và 
+mã nguồn học phần 71ITSE31003, đối chiếu ngày 26/10/2026. Tham khảo nguyên lý 
+phân đoạn, truy hồi và trích dẫn; TechHub tự triển khai BM25+MMR và đa nhà cung 
+cấp LLM theo nghiệp vụ học liệu. 
+[5] N. T. M. Linh, “Bài thực hành Chương 5: Biểu đồ với Matplotlib; Chương 6: 
+Luồng và lập trình mạng; Chương 8: Đa ngôn ngữ và kiểm thử,” tài liệu học phần, bộ 
+tệp cập nhật ngày 30/10/2026. Áp dụng cho PNG/CSV, múi giờ và kiểm thử. 
+PHỤ LỤC 
+Phụ lục A. Mã nguồn và chạy: GitHub 
+https://github.com/HabitOfMyHeart/LapTrinhPythonNangCao-NguyenDuyKhang và 
+gói ZIP sạch (không .venv/.env) kèm README.md, HUONG_DAN_CHAY.md, 
+Dockerfile, docker-compose.yml. Windows: scripts/setup.ps1 rồi scripts/run.ps1; 
+Docker: docker compose up --build. Truy cập http://127.0.0.1:5000; tài khoản demo 
+trong .local/demo_accounts.json. 
+Phụ lục B. Dữ liệu mẫu: database/schema.sql xuất từ migration; seed -demo tạo 12 học 
+liệu PDF/DOCX/PPTX và 4 bài viết. ERD đầy đủ tại database/erd.drawio, erd.png; Use 
+Case tại docs/usecase.drawio. Kiểm thử: pytest mặc định SQLite; 
+RUN_MYSQL_TESTS=1 dùng techhub_test. 

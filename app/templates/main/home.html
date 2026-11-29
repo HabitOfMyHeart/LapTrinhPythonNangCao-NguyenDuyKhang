@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import resource_card %}
+{% from 'components/icons.html' import icon %}
+{% block content %}
+<section class="hero" aria-labelledby="home-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="home-title">Học cùng nhau.<br><span class="hl">Tiến xa hơn.</span></h1>
+      <p class="hero-lead">Những kiến thức đáng học. Những góc nhìn đáng sẻ chia. Khám phá không gian dành cho hành trình phát triển của bạn.</p>
+      <form action="{{ url_for('resources.index') }}" class="worksheet-search" role="search">
+        <label class="search-label" for="hero-q">Tìm học liệu</label>
+        <div class="search-line">{{ icon('search') }}<input id="hero-q" name="q" placeholder="Bạn muốn tìm hiểu điều gì?" maxlength="200"><button type="submit" aria-label="Tìm kiếm học liệu">{{ icon('arrow') }}</button></div>
+      </form>
+      <div class="hero-topics"><span>Bắt đầu với</span><a href="{{ url_for('resources.index', q='Python') }}">Python</a><a href="{{ url_for('resources.index', q='Flask') }}">Flask</a><a href="{{ url_for('resources.index', q='SQLAlchemy') }}">SQLAlchemy</a></div>
+      <div class="hero-bottom"><span>{{ icon('shield') }} Học liệu được kiểm duyệt</span><a class="hero-ai-link" href="{{ url_for('ai.assistant') }}">Học cùng AI {{ icon('diagonal') }}</a></div>
+    </div>
+    <aside class="hero-sheet" aria-labelledby="sheet-title">
+      <span class="punch" aria-hidden="true"></span><span class="punch" aria-hidden="true"></span><span class="punch" aria-hidden="true"></span>
+      <div class="sheet-head"><h2 id="sheet-title">Góc học tập của bạn</h2><span class="sheet-count">{{ resources[:3]|length }} học liệu mới</span></div>
+      <ul class="sheet-list">
+        {% for item in resources[:3] %}
+        <li><a href="{{ url_for('resources.detail', id=item.id) }}">
+          <span class="sheet-ext {{ item.file.extension }}" aria-hidden="true">{{ item.file.extension|upper }}</span>
+          <span class="sheet-body"><small>{{ item.subject.name }}</small><strong>{{ item.title }}</strong></span>
+          {{ icon('arrow') }}
+        </a></li>
+        {% else %}
+        <li><span class="sheet-body"><small>Thư viện</small><strong>Những kiến thức mới đang chờ được sẻ chia.</strong></span></li>
+        {% endfor %}
+      </ul>
+      <div class="sheet-foot"><a href="{{ url_for('resources.index') }}">Khám phá thư viện {{ icon('arrow') }}</a><span class="stamp">Đã kiểm duyệt</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="stats-band" aria-label="Cộng đồng TechHub">
+  <div class="container stats-grid">
+    {% for label, value in stats.items() %}<div class="stat"><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}
+    <div class="stat stat-note"><p>Tri thức nhỏ mỗi ngày.<br>Giá trị lớn cho tương lai.</p></div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="subjects-title">
+  <div class="section-head">
+    <div class="section-title"><span class="sec-no">01</span><div><h2 id="subjects-title">Mỗi lĩnh vực, một thế giới mới.</h2><p>Chọn điểm bắt đầu, rồi đi sâu vào phần bạn đang cần.</p></div></div>
+    <a class="ghost-link" href="{{ url_for('resources.index') }}">Tất cả học liệu {{ icon('arrow') }}</a>
+  </div>
+  <div class="folders">
+    {% for subject in subjects %}
+    <a class="folder" href="{{ url_for('resources.index', subject_id=subject.id) }}">
+      <span class="folder-tab">MÔN HỌC · {{ '%02d'|format(loop.index) }}</span>
+      <span class="folder-body"><strong>{{ subject.name }}</strong><span>Khám phá học liệu {{ icon('diagonal') }}</span></span>
+    </a>
+    {% else %}<div class="empty-state"><h3>Các môn học sẽ xuất hiện tại đây</h3><p>Khi quản trị viên bổ sung môn học, chúng sẽ trở thành điểm bắt đầu trong thư viện.</p></div>{% endfor %}
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="latest-title">
+  <div class="section-head">
+    <div class="section-title"><span class="sec-no">02</span><div><h2 id="latest-title">Kiến thức đáng để khám phá.</h2><p>Học liệu mới nhất, được chia sẻ và kiểm duyệt.</p></div></div>
+    <a class="ghost-link" href="{{ url_for('resources.index') }}">Ghé thăm thư viện {{ icon('arrow') }}</a>
+  </div>
+  <div class="catalog">
+    {% for item in resources %}{{ resource_card(item, status_labels) }}{% else %}<div class="empty-state"><h3>Tri thức bắt đầu từ một chia sẻ.</h3><p>Thư viện đang chờ những học liệu đầu tiên của cộng đồng.</p><a class="button" href="{{ url_for('resources.create') }}">Chia sẻ học liệu {{ icon('upload') }}</a></div>{% endfor %}
+  </div>
+</section>
+
+<section class="ai-band" aria-labelledby="ai-band-title">
+  <div class="container ai-band-grid">
+    <div class="question-slip" aria-hidden="true">
+      <span class="qmark">?</span>
+      <div><div class="slip-rule"></div><span class="slip-label">Một câu hỏi hay<br>là một điểm bắt đầu</span></div>
+      <span class="stamp">Hỏi đáp có nguồn</span>
+    </div>
+    <div class="ai-band-copy">
+      <h2 id="ai-band-title">Không cần biết hết.<br>Chỉ cần bắt đầu hỏi.</h2>
+      <p>Gỡ rối khái niệm, tìm hiểu sâu hơn và kết nối kiến thức với học liệu trong thư viện. Trợ lý AI luôn là một điểm bắt đầu, không thay thế tư duy của bạn.</p>
+      <a class="button" href="{{ url_for('ai.assistant') }}">Trò chuyện với trợ lý AI {{ icon('spark') }}</a>
+      <small>OpenRouter Free · Có dẫn nguồn khi sử dụng học liệu</small>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="contribute">
+    <span class="stamp">Đóng góp mở</span>
+    <div>
+      <h2>Điều bạn biết có thể là<br>điều ai đó đang cần.</h2>
+      <p>Một tài liệu, một kinh nghiệm, một góc nhìn. Cùng làm giàu không gian học tập này.</p>
+    </div>
+    <div><a class="button" href="{{ url_for('resources.create') }}">Đóng góp học liệu {{ icon('diagonal') }}</a></div>
+  </div>
+</section>
+{% endblock %}

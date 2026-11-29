@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import resource_card, pagination as pager %}
+{% from 'components/icons.html' import icon %}
+{% block content %}
+{% set is_queue = request.endpoint == 'admin.queue' %}
+{% set is_mine = request.endpoint == 'resources.mine' %}
+{% set is_bookmarks = request.endpoint == 'resources.bookmarks' %}
+{% set has_query = request.args.get('q') %}
+<section class="container section library-page">
+  <nav class="crumbs" aria-label="Đường dẫn">
+    <ol><li><a href="{{ url_for('main.index') }}">Trang chủ</a></li>{% if not is_queue %}<li><a href="{{ url_for('resources.index') }}">Thư viện</a></li>{% endif %}<li aria-current="page">{{ title }}</li></ol>
+  </nav>
+  <header class="page-head">
+    <div>
+      <h1>{{ title }}</h1>
+      <p>{% if is_queue %}Xem xét học liệu đang chờ, giữ chất lượng và sự tin cậy cho không gian học tập chung.{% elif is_mine %}Một góc tri thức của bạn. Tiếp tục hành trình học hỏi mỗi ngày.{% elif is_bookmarks %}Những học liệu bạn đã lưu, sẵn sàng cho lần học tiếp theo.{% else %}Từ bài giảng đến thực hành, tìm học liệu cho bước tiến tiếp theo.{% endif %}</p>
+    </div>
+    <div class="page-actions">
+      {% if is_queue %}<a class="button secondary" href="{{ url_for('admin.logs') }}">Nhật ký kiểm duyệt {{ icon('diagonal') }}</a>
+      {% elif is_bookmarks %}<a class="button" href="{{ url_for('resources.index') }}">Khám phá thư viện {{ icon('diagonal') }}</a>
+      {% elif current_user.is_authenticated %}<a class="button" href="{{ url_for('resources.create') }}"><span aria-hidden="true">+</span> Chia sẻ học liệu</a>{% endif %}
+    </div>
+  </header>
+
+  {% if not is_queue %}
+  <section class="filter-sheet" aria-labelledby="library-filter-title">
+    <div class="filter-head"><h2 id="library-filter-title">Tìm điều bạn muốn học</h2><a href="{{ url_for(request.endpoint) }}">Đặt lại bộ lọc</a></div>
+    <form class="filters" method="get" action="{{ url_for(request.endpoint) }}">
+      {% if personal %}{% for key in ['subject_id', 'category_id'] %}{% if request.args.get(key) %}<input type="hidden" name="{{ key }}" value="{{ request.args.get(key) }}">{% endif %}{% endfor %}{% endif %}
+      {% if request.endpoint == 'resources.mine' and request.args.get('status') %}<input type="hidden" name="status" value="{{ request.args.get('status') }}">{% endif %}
+      <div class="filter-search">
+        <div class="field"><label for="q">Từ khóa</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q', '') }}" placeholder="Tìm theo tiêu đề hoặc mô tả học liệu…" maxlength="200" type="search"></div>
+        <button class="button" type="submit">Tìm kiếm <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="filter-grid">
+        {% if not personal %}
+        <div class="field"><label for="subject">Môn học</label><select id="subject" name="subject_id" class="form-select"><option value="">Tất cả môn học</option>{% for s in subjects %}<option value="{{ s.id }}" {{ 'selected' if request.args.get('subject_id') == s.id|string }}>{{ s.name }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="category">Chuyên mục</label><select id="category" name="category_id" class="form-select"><option value="">Tất cả chuyên mục</option>{% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if request.args.get('category_id') == c.id|string }}>{{ c.name }}</option>{% endfor %}</select></div>
+        {% endif %}
+        <div class="field"><label for="type">Định dạng</label><select id="type" name="type" class="form-select"><option value="">Mọi định dạng</option>{% for t in ['pdf','docx','pptx'] %}<option value="{{ t }}" {{ 'selected' if request.args.get('type') == t }}>{{ t|upper }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="tag">Thẻ chủ đề</label><input id="tag" class="form-control" name="tag" value="{{ request.args.get('tag','') }}" placeholder="Ví dụ: python"></div>
+        <div class="field"><label for="sort">Sắp xếp</label><select id="sort" name="sort" class="form-select"><option value="newest" {{ 'selected' if request.args.get('sort', 'newest') == 'newest' }}>Mới nhất</option><option value="downloads" {{ 'selected' if request.args.get('sort') == 'downloads' }}>Lượt tải</option></select></div>
+      </div>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="results" aria-labelledby="library-results-title">
+    <div class="results-head">
+      <div>
+        <h2 id="library-results-title">{% if has_query %}Kết quả tìm kiếm{% elif is_queue %}Học liệu chờ duyệt{% elif is_mine %}Học liệu của bạn{% elif is_bookmarks %}Học liệu đã lưu{% else %}Khám phá trong thư viện{% endif %}</h2>
+        {% if has_query %}<p class="library-query">Từ khóa: <strong>“{{ request.args.get('q') }}”</strong></p>{% endif %}
+      </div>
+      <p class="result-count"><strong>{{ pagination.total }} học liệu</strong><span>Trang {{ pagination.page }} / {{ pagination.pages or 1 }}</span></p>
+    </div>
+    <div class="catalog">{% for item in pagination.items %}{{ resource_card(item, status_labels) }}{% else %}<div class="empty-state">
+      {% if has_query %}<h3>Chưa tìm thấy học liệu</h3><p>Không có học liệu nào khớp với từ khóa “{{ request.args.get('q') }}”. Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.</p><a href="{{ url_for(request.endpoint) }}">Xóa bộ lọc và thử lại</a>
+      {% elif is_queue %}<h3>Không còn học liệu chờ duyệt</h3><p>Mọi học liệu gửi lên đã được xử lý. Nhật ký kiểm duyệt lưu lại các quyết định gần đây.</p><a href="{{ url_for('admin.logs') }}">Xem nhật ký kiểm duyệt</a>
+      {% elif is_mine %}<h3>Chưa có học liệu nào</h3><p>Học liệu bạn gửi sẽ xuất hiện tại đây, kèm trạng thái duyệt để bạn theo dõi.</p><a href="{{ url_for('resources.create') }}">Chia sẻ học liệu đầu tiên</a>
+      {% elif is_bookmarks %}<h3>Chưa tìm thấy học liệu</h3><p>Bạn chưa lưu học liệu nào. Khi gặp tài liệu hữu ích, hãy lưu lại để mở nhanh lần sau.</p><a href="{{ url_for('resources.index') }}">Khám phá thư viện</a>
+      {% else %}<h3>Chưa tìm thấy học liệu</h3><p>Thử một từ khóa khác hoặc thay đổi bộ lọc để tiếp tục khám phá.</p><a href="{{ url_for('resources.index') }}">Xem toàn bộ thư viện</a>{% endif %}
+    </div>{% endfor %}</div>
+    {{ pager(pagination) }}
+  </section>
+</section>
+{% endblock %}

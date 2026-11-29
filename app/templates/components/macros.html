@@ -1,0 +1,52 @@
+{% macro fields(form) %}
+{{ form.hidden_tag() }}
+{% for field in form if field.type not in ['CSRFTokenField', 'HiddenField', 'SubmitField'] %}
+<div class="field {{ 'check-field' if field.type == 'BooleanField' }}">
+  {% if field.type == 'BooleanField' %}{{ field() }} {{ field.label }}
+  {% elif field.type == 'FileField' %}
+  {{ field.label }}
+  <div class="file-field">
+    {{ field(class_='file-native') }}
+    <label class="file-trigger" for="{{ field.id }}"><span aria-hidden="true">↑</span> Chọn tệp từ máy</label>
+    <span class="file-name" data-file-name>Chưa chọn tệp</span>
+  </div>
+  {% else %}{{ field.label }}{{ field(class_='form-control' if field.type != 'SelectField' else 'form-select', rows=7 if field.type == 'TextAreaField' else none) }}{% endif %}
+  {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+</div>{% endfor %}
+{{ form.submit(class_='button') }}
+{% endmacro %}
+
+{% macro pagination(p) %}
+{% if p.pages > 1 %}<nav class="pagination" aria-label="Phân trang">
+{% for number in p.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+{% if number %}<a href="{{ url_for(request.endpoint, **dict(request.view_args or {}, **dict(request.args.to_dict(), page=number))) }}" class="{{ 'current' if number == p.page }}" {% if number == p.page %}aria-current="page"{% endif %}>{{ number }}</a>{% else %}<span aria-hidden="true">…</span>{% endif %}
+{% endfor %}</nav>{% endif %}
+{% endmacro %}
+
+{% macro resource_card(item, status_labels) %}
+<article class="resource-card">
+  <span class="resource-ext {{ item.file.extension }}" aria-hidden="true">{{ item.file.extension|upper }}</span>
+  <div class="resource-main">
+    <div class="resource-meta">
+      <span>{{ item.subject.name }}</span><span>{{ item.category.name }}</span>
+      {% if item.status != 'approved' %}<span class="status {{ item.status }}">{{ status_labels[item.status] }}</span>{% endif %}
+    </div>
+    <h3 class="resource-title"><a href="{{ url_for('resources.detail', id=item.id) }}">{{ item.title }}</a></h3>
+    <p class="resource-desc">{{ item.description|truncate(150) }}</p>
+    <div class="resource-foot">
+      <span class="avatar" aria-hidden="true">{{ (item.owner.full_name or item.owner.username)[:1] }}</span>
+      <span class="resource-owner">{{ item.owner.full_name or item.owner.username }}</span>
+      <span class="resource-size">{{ item.file.extension|upper }} · {{ (item.file.size_bytes / 1024)|round|int }} KB</span>
+      <span class="resource-go" aria-hidden="true">Xem học liệu</span>
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro comments_block(comments, form, endpoint, id) %}
+<section class="comments"><h2>Trao đổi &amp; thảo luận <small>{{ comments.total }} bình luận</small></h2>
+{% if current_user.is_authenticated %}<form method="post" action="{{ url_for(endpoint, id=id) }}">{{ fields(form) }}</form>{% else %}<p>Hãy <a data-preserve-scroll href="{{ url_for('auth.login', next=request.full_path.rstrip('?')) }}">đăng nhập</a> để tham gia thảo luận.</p>{% endif %}
+{% for c in comments.items %}<article class="comment"><strong>{{ c.author.full_name or c.author.username }}</strong><time datetime="{{ c.created_at.isoformat() }}">{{ c.created_at|vntime }}</time><p>{{ c.body }}</p>
+{% if current_user.is_authenticated and (current_user.id == c.user_id or current_user.is_moderator) %}<form method="post" action="{{ url_for('main.hide_comment', id=c.id) }}" data-confirm="Ẩn bình luận này?">{{ form.hidden_tag() }}<button class="text-button">Ẩn bình luận</button></form>{% endif %}</article>{% else %}<p class="muted">Chưa có bình luận. Hãy bắt đầu cuộc thảo luận.</p>{% endfor %}
+{{ pagination(comments) }}</section>
+{% endmacro %}

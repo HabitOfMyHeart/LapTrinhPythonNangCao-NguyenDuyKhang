@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block head %}<script defer src="{{ url_for('static', filename='js/assistant.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="container section ai-workspace">
+  <div class="ai-page-head">
+    <div>
+      <h1>Gỡ rối kiến thức, <span class="ai-highlight">cùng AI.</span></h1>
+      <p>Hỏi về lập trình, học liệu hoặc điều bạn đang tò mò.</p>
+    </div>
+    <a class="button secondary" href="{{ url_for('resources.index') }}">Khám phá học liệu ↗</a>
+  </div>
+  <div class="ai-layout">
+    <div class="ai-chat">
+      <div class="ai-chat-toolbar"><span><span class="ai-toolbar-icon" aria-hidden="true">✦</span> Trợ lý học tập <span class="ai-free-label">AI &amp; DEMO</span></span><button type="button" id="ai-clear" class="ai-clear" hidden>Xóa hiển thị</button></div>
+      <div id="ai-welcome" class="ai-welcome" {% if result %}hidden{% endif %}>
+        <div class="ai-welcome-heading"><span class="ai-welcome-icon" aria-hidden="true">✦</span><div><h2>Bạn muốn hiểu điều gì?</h2><p>Một câu hỏi nhỏ, một bước tiến mới. Không cần có sẵn học liệu để bắt đầu.</p></div></div>
+        <div class="ai-examples">
+          <button type="button" data-ai-question="Flask-WTF bảo vệ CSRF như thế nào?"><span aria-hidden="true">{ }</span><strong>Hiểu cách hoạt động</strong><small>Flask-WTF bảo vệ CSRF thế nào? ↗</small></button>
+          <button type="button" data-ai-question="Khóa chính và khóa ngoại có tác dụng gì?"><span aria-hidden="true">▦</span><strong>Gỡ rối khái niệm</strong><small>Khóa chính và khóa ngoại ↗</small></button>
+          <button type="button" data-ai-question="Hãy gợi ý lộ trình tự học Python cho người mới bắt đầu."><span aria-hidden="true">↗</span><strong>Bắt đầu điều mới</strong><small>Lộ trình tự học Python ↗</small></button>
+        </div>
+      </div>
+      <div id="ai-conversation" class="ai-conversation" role="log" aria-label="Câu hỏi và câu trả lời" aria-live="polite" aria-relevant="additions" tabindex="0" {% if not result %}hidden{% endif %}>{% if result %}{% with question=form.question.data %}{% include 'ai/_exchange.html' %}{% endwith %}{% endif %}</div>
+      <div class="ai-compose">
+        <form method="post" action="{{ url_for('ai.assistant') }}" id="ai-form" data-timeout="{{ (config.AI_TIMEOUT_SECONDS * 2 + 20) * 1000 }}">
+          {{ form.hidden_tag() }}
+          <div id="ai-error" class="notice error" role="alert" tabindex="-1" {% if not error %}hidden{% endif %}>{{ error or '' }}</div>
+          <div class="ai-compose-top"><label for="question">Bạn muốn tìm hiểu điều gì?</label><span id="ai-count" aria-live="off">{{ (form.question.data or '')|length }}/1200</span></div>
+          {{ form.question(class_='form-control', rows=3, minlength=3, maxlength=1200, placeholder='Viết câu hỏi của bạn tại đây…', aria_describedby='question-errors ai-input-hint') }}
+          <div id="question-errors" class="field-error">{% for message in form.question.errors %}{{ message }} {% endfor %}</div>
+          <div class="ai-provider-field"><label for="provider">Chế độ trả lời</label>{{ form.provider(class_='form-select', aria_describedby='provider-errors') }}<div id="provider-errors" class="field-error">{% for message in form.provider.errors %}{{ message }} {% endfor %}</div></div>
+          <div id="ai-consent" class="ai-consent">{{ form.consent(aria_describedby='consent-errors') }}{{ form.consent.label }}<div id="consent-errors" class="field-error">{% for message in form.consent.errors %}{{ message }} {% endfor %}</div></div>
+          <div class="ai-compose-actions"><p id="ai-input-hint" class="ai-input-hint">Mỗi câu hỏi độc lập · Ctrl + Enter để gửi · Không nhập thông tin riêng tư.</p>{{ form.submit(class_='button') }}</div>
+          <p class="ai-wait" role="status" hidden><span class="ai-spinner" aria-hidden="true"></span><span id="ai-wait-text">Đang tìm học liệu và chuẩn bị câu trả lời…</span></p>
+        </form>
+      </div>
+    </div>
+    <aside class="ai-sidebar" aria-label="Thông tin trợ lý">
+      <section class="ai-info-card ai-provider-card">
+        <h2>OpenRouter <span>Free</span></h2>
+        <p>Tự chọn model miễn phí phù hợp. Không tự chuyển sang model trả phí hoặc demo.</p>
+        <div class="ai-config">{{ '✓ Đã cấu hình kết nối' if configured else 'Chưa cấu hình khóa OpenRouter' }}</div>
+        <ul class="ai-provider-list" aria-label="Các chế độ AI hỗ trợ">
+          <li><strong>OpenRouter Free</strong><span>{{ 'Sẵn sàng (đám mây)' if configured else 'Cần OPENROUTER_API_KEY' }}</span></li>
+          <li><strong>Ollama (cục bộ offline)</strong><span>{{ ollama_model if ollama_model is defined and ollama_model else config.get('OLLAMA_MODEL', 'qwen2.5:3b') }} · Không gửi dữ liệu ra ngoài</span></li>
+          <li><strong>Gemini API</strong><span>{{ 'Đã cấu hình khóa Gemini' if (gemini_configured if gemini_configured is defined else config.get('GEMINI_API_KEY')) else 'Cần GEMINI_API_KEY' }}</span></li>
+        </ul>
+        <small>{{ 'Tình trạng model và hạn mức phụ thuộc nhà cung cấp.' if configured else 'Dùng demo offline, Ollama cục bộ hoặc cấu hình OPENROUTER_API_KEY trên máy chủ.' }}</small>
+      </section>
+      <section class="ai-info-card"><h2>Câu trả lời rõ nguồn gốc.</h2><ol class="ai-steps"><li><span>01</span><div><strong>Tìm học liệu liên quan</strong><p>Chỉ truy hồi nội dung đã được duyệt.</p></div></li><li><span>02</span><div><strong>Giải thích dễ hiểu</strong><p>Dẫn nguồn [1], [2] khi dùng học liệu.</p></div></li><li><span>03</span><div><strong>Mở rộng kiến thức</strong><p>Ngoài thư viện? AI vẫn trả lời và gắn nhãn “Ngoài học liệu”.</p></div></li></ol></section>
+      <details class="ai-info-card ai-privacy"><summary>Riêng tư &amp; giới hạn</summary><p>AI thật gửi câu hỏi hiện tại và tối đa 4 đoạn học liệu công khai tới OpenRouter/provider khi bạn đồng ý. Không gửi tài khoản, tệp gốc hay học liệu chờ duyệt.</p><p>Không lưu câu hỏi hoặc câu trả lời trên máy chủ. Các lượt hỏi chỉ hiển thị trong trang này; tải lại trang sẽ mất phần hiển thị. AI không nhận lịch sử hội thoại.</p><p>Tối đa {{ config.AI_USER_DAILY_LIMIT }} lượt/người/ngày, {{ config.AI_GLOBAL_DAILY_LIMIT }} lượt toàn hệ thống/ngày (UTC); cách nhau {{ config.AI_COOLDOWN_SECONDS }} giây. Model miễn phí có thể chậm hoặc hết hạn mức.</p><p>Truy hồi bằng BM25, không phải semantic/embedding. PDF scan chưa có OCR. AI có thể sai; hãy kiểm tra nguồn.</p></details>
+      <p class="ai-sidebar-note">Học để hiểu, không chỉ để có đáp án.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

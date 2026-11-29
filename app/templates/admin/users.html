@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import pagination as pager %}
+{% block content %}
+<section class="container section admin-page">
+  <header class="page-head">
+    <div>
+      <h1>Quản lý tài khoản</h1>
+      <p>Kiểm tra vai trò và trạng thái hoạt động của từng thành viên trong cộng đồng.</p>
+    </div>
+    <div class="page-actions"><span class="page-count"><strong>{{ pagination.total }}</strong> tài khoản</span></div>
+  </header>
+  <div class="table-card">
+    <div class="table-card-head"><h2>Danh sách thành viên</h2><span>Sắp xếp theo mã tài khoản</span></div>
+    <div class="table-responsive">
+      <table class="table">
+        <thead><tr><th>Tài khoản</th><th>Tên hiển thị</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          {% for user in pagination.items %}
+          <tr>
+            <td><strong>{{ user.username }}</strong></td>
+            <td>{{ user.full_name }}</td>
+            <td>{{ {'user':'Thành viên','moderator':'Kiểm duyệt viên','admin':'Quản trị viên'}.get(user.role.name, user.role.name) }}</td>
+            <td><span class="status {{ 'approved' if user.active else 'rejected' }}">{{ 'Hoạt động' if user.active else 'Đã khóa' }}</span></td>
+            <td><a href="{{ url_for('admin.edit_user', id=user.id) }}">Quản lý →</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager(pagination) }}
+  </div>
+</section>
+{% endblock %}

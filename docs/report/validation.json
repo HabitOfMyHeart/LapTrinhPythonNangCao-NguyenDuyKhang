@@ -1,0 +1,15 @@
+{
+  "total_pages": 14,
+  "chapter_start_page": 4,
+  "chapter_end_page": 13,
+  "main_pages": 10,
+  "all_pages_rendered": 14,
+  "instruction_page_removed": true,
+  "page_size_cm": [
+    21.0,
+    29.7
+  ],
+  "body_font": "Times New Roman",
+  "body_font_pt": 13.0,
+  "main_body_line_spacing_1_5": true
+}

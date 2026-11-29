@@ -1,0 +1,54 @@
+{% from 'components/icons.html' import icon %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef1f4">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <meta name="description" content="TechHub Learning — Không gian chia sẻ học liệu công nghệ, kết nối cộng đồng và học tập cùng trợ lý AI.">
+  <title>TechHub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/techhub.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ request.blueprint or 'main' }}" data-user-scope="{{ 'u-' ~ current_user.id if current_user.is_authenticated else 'guest' }}">
+<a href="#content" class="skip-link">Đến nội dung chính</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="{{ url_for('main.index') }}" aria-label="TechHub Learning — Trang chủ">
+    <span class="brand-mark" aria-hidden="true">TH</span>
+    <span class="brand-text"><strong>TechHub</strong><span class="brand-sub">Learning Collective</span></span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">{{ icon('menu') }}<span>Menu</span></button>
+  <nav id="navigation" class="site-nav" aria-label="Điều hướng chính">
+    <a class="{{ 'active' if request.endpoint == 'main.index' }}" {% if request.endpoint == 'main.index' %}aria-current="page"{% endif %} href="{{ url_for('main.index') }}">Trang chủ</a>
+    <a class="{{ 'active' if request.blueprint == 'resources' }}" {% if request.blueprint == 'resources' %}aria-current="location"{% endif %} href="{{ url_for('resources.index') }}">Thư viện</a>
+    <a class="{{ 'active' if request.blueprint == 'posts' }}" {% if request.blueprint == 'posts' %}aria-current="location"{% endif %} href="{{ url_for('posts.index') }}">Góc chia sẻ</a>
+    <a class="nav-ai {{ 'active' if request.blueprint == 'ai' }}" {% if request.blueprint == 'ai' %}aria-current="location"{% endif %} href="{{ url_for('ai.assistant') }}">{{ icon('spark') }} Trợ lý AI</a>
+    {% set auth_flow = request.endpoint in ('auth.login', 'auth.register', 'auth.forgot', 'auth.reset') %}
+    {% set current_next = request.values.get('next') if auth_flow else request.full_path.rstrip('?') %}
+    {% if current_user.is_authenticated %}
+      <a class="nav-account {{ 'active' if request.endpoint == 'main.dashboard' }}" href="{{ url_for('main.dashboard') }}">Không gian của tôi {{ icon('diagonal') }}</a>
+      <form method="post" action="{{ url_for('auth.logout') }}" data-preserve-scroll>{{ action_form.hidden_tag() }}{% if current_next %}<input type="hidden" name="next" value="{{ current_next }}">{% endif %}<button class="nav-logout">Đăng xuất</button></form>
+    {% else %}
+      <a class="nav-account" data-preserve-scroll href="{{ url_for('auth.login', next=current_next) if current_next else url_for('auth.login') }}">Đăng nhập</a><a class="button small" data-preserve-scroll href="{{ url_for('auth.register', next=current_next) if current_next else url_for('auth.register') }}">Tham gia ngay {{ icon('diagonal') }}</a>
+    {% endif %}
+  </nav>
+</div></header>
+{% if current_user.is_authenticated %}<div class="workspace-bar"><nav class="container workspace-links" aria-label="Không gian cá nhân">
+  <span class="role-chip">{{ {'user':'Thành viên','moderator':'Kiểm duyệt viên','admin':'Quản trị viên'}.get(current_user.role.name, current_user.role.name) }}</span>
+  <a href="{{ url_for('resources.mine') }}">Học liệu của tôi</a><a href="{{ url_for('resources.bookmarks') }}">Đã lưu</a><a href="{{ url_for('posts.mine') }}">Bài viết của tôi</a><a href="{{ url_for('auth.profile') }}">Hồ sơ</a>
+  {% if current_user.is_moderator %}<a href="{{ url_for('admin.queue') }}">Chờ duyệt</a><a href="{{ url_for('admin.logs') }}">Nhật ký</a>{% endif %}
+  {% if current_user.is_admin %}<a href="{{ url_for('admin.users') }}">Tài khoản</a><a href="{{ url_for('admin.taxonomy', kind='subjects') }}">Môn học</a><a href="{{ url_for('admin.taxonomy', kind='categories') }}">Chuyên mục</a><a href="{{ url_for('admin.network') }}">Kết nối mạng</a>{% endif %}
+</nav></div>{% endif %}
+<main id="content" tabindex="-1">
+  <div class="container">{% for category, message in get_flashed_messages(with_categories=true) %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}</div>
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer"><div class="container footer-grid">
+  <div class="footer-brand"><a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark" aria-hidden="true">TH</span><span class="brand-text"><strong>TechHub</strong><span class="brand-sub">Learning Collective</span></span></a><p>Một nơi để học sâu hơn,<br>chia sẻ nhiều hơn và cùng tiến xa.</p></div>
+  <div class="footer-column"><h2>Khám phá</h2><a href="{{ url_for('resources.index') }}">Thư viện học liệu</a><a href="{{ url_for('posts.index') }}">Góc chia sẻ</a><a href="{{ url_for('ai.assistant') }}">Trợ lý học tập AI</a></div>
+  <div class="footer-column"><h2>Cùng xây dựng</h2><a href="{{ url_for('resources.create') }}">Đóng góp học liệu</a><a href="{{ url_for('posts.edit') }}">Viết bài chia sẻ</a><a href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('auth.register') }}">{{ 'Không gian của tôi' if current_user.is_authenticated else 'Tham gia cộng đồng' }}</a></div>
+  <div class="footer-note"><span aria-hidden="true">✳</span><p>Tri thức được sẻ chia.<br>Giá trị được nhân lên.</p></div>
+</div><div class="container footer-bottom"><span>TechHub Learning · Không ngừng học hỏi.</span><span>Đồ án Python nâng cao <span aria-hidden="true">/</span> Flask &amp; MySQL</span><a href="#content">Về đầu trang ↑</a></div></footer>
+</body></html>

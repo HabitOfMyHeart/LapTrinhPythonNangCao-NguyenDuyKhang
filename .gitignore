@@ -1,0 +1,14 @@
+.venv/
+.env
+.env.*.local
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+instance/
+storage/
+.local/
+dist/
+docs/reference/

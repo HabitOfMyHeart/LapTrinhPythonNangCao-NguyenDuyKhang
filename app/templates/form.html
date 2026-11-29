@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import fields %}
+{% block content %}
+<div class="container form-layout">
+  <aside class="form-aside">
+    <h1>{{ title }}</h1>
+    <p>{{ note or 'Mỗi đóng góp của bạn là một bước tiến cho cộng đồng học tập.' }}</p>
+    <div class="form-mark">TECHHUB / {{ 'TÀI KHOẢN' if login_page or profile_page else 'BIỂU MẪU' }}<br>{ học } → chia sẻ → tiến bộ</div>
+  </aside>
+  <section class="form-panel">
+    <div class="form-panel-head">
+      <h2>{{ 'Tài khoản của bạn' if login_page or profile_page else 'Thông tin cần điền' }}</h2>
+      <p>{{ form_intro_note or ('Nhập thông tin để tiếp tục không gian học tập.' if login_page else 'Điền thông tin bên dưới để hoàn tất.') }}</p>
+    </div>
+    <form method="post" enctype="multipart/form-data">
+      {% if 'tags' in form or 'body_source' in form %}
+      <div class="ai-suggest-bar" data-ai-suggest>
+        <div class="ai-suggest-head">
+          <div>
+            <strong>Trợ lý gợi ý nội dung</strong>
+            <span>Gợi ý thẻ chủ đề và bản tóm tắt ngắn từ tiêu đề &amp; nội dung bạn nhập.</span>
+          </div>
+          <button type="button" class="button secondary small" data-ai-suggest-btn data-ai-suggest-url="{{ url_for('ai.suggest') }}">✦ Gợi ý thẻ &amp; tóm tắt</button>
+        </div>
+        <div class="ai-suggest-status" data-ai-suggest-status role="status" aria-live="polite" hidden></div>
+        <div class="ai-suggest-summary" data-ai-suggest-summary hidden>
+          <span class="ai-suggest-summary-label">Tóm tắt gợi ý</span>
+          <p data-ai-suggest-summary-text></p>
+        </div>
+        <noscript><p class="ai-suggest-noscript">Bật JavaScript để dùng tính năng gợi ý thẻ &amp; tóm tắt tự động.</p></noscript>
+      </div>
+      {% endif %}
+      {% set next_value = request.values.get('next') %}
+      {% if next_value %}<input type="hidden" name="next" value="{{ next_value }}">{% endif %}
+      {{ fields(form) }}
+    </form>
+    {% if login_page %}<div class="form-links"><a href="{{ url_for('auth.forgot') }}">Quên mật khẩu?</a><a href="{{ url_for('auth.register', next=next_value) if next_value else url_for('auth.register') }}">Tạo tài khoản mới ↗</a></div>{% endif %}
+    {% if profile_page %}<div class="form-links"><a href="{{ url_for('auth.password') }}">Đổi mật khẩu →</a></div>{% endif %}
+  </section>
+</div>
+{% endblock %}

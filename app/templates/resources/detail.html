@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import fields, comments_block with context %}
+{% block content %}
+<section class="container section library-page library-detail">
+  <nav class="crumbs" aria-label="Đường dẫn"><ol><li><a href="{{ url_for('main.index') }}">Trang chủ</a></li><li><a href="{{ url_for('resources.index') }}">Thư viện</a></li><li aria-current="page">{{ item.title }}</li></ol></nav>
+  <div class="detail-grid">
+    <header class="detail-head">
+      <div class="detail-tax"><a href="{{ url_for('resources.index', subject_id=item.subject.id) }}">{{ item.subject.name }}</a><span aria-hidden="true">/</span><a href="{{ url_for('resources.index', category_id=item.category.id) }}">{{ item.category.name }}</a></div>
+      <h1>{{ item.title }}</h1>
+      <div class="byline"><span class="avatar" aria-hidden="true">{{ (item.owner.full_name or item.owner.username)[:1] }}</span><div><strong>{{ item.owner.full_name or item.owner.username }}</strong><span>Chia sẻ ngày {{ item.created_at|vntime }}</span></div><span class="status {{ item.status }}">{{ status_labels[item.status] }}</span></div>
+    </header>
+
+    <aside class="file-card" aria-labelledby="library-file-title">
+      <div class="file-cover" aria-hidden="true">
+        <div class="file-cover-top"><span>{{ item.category.name }}</span><span>{{ item.file.extension|upper }}</span></div>
+        <strong>{{ item.title }}</strong>
+        {% if item.status == 'approved' %}<span class="stamp blue">Đã kiểm duyệt</span>{% endif %}
+        <div class="file-cover-bottom"><span>{{ item.subject.name }}</span><span>TECHHUB / LEARNING</span></div>
+      </div>
+      <div class="file-body">
+        <h2 id="library-file-title">Tệp học liệu</h2>
+        <p class="filename">{{ item.file.original_name }}</p>
+        <dl class="file-data"><dt>Dung lượng</dt><dd>{{ (item.file.size_bytes / 1024)|round|int }} KB</dd><dt>Lượt phục vụ tải</dt><dd>{{ download_count }}</dd><dt>Định dạng</dt><dd>{{ item.file.extension|upper }}</dd></dl>
+        <a class="button full" href="{{ url_for('resources.download', id=item.id) }}"><span aria-hidden="true">↓</span> Tải học liệu</a>
+        {% if current_user.is_authenticated and item.status == 'approved' %}<form method="post" action="{{ url_for('resources.bookmark', id=item.id) }}">{{ action_form.hidden_tag() }}<input type="hidden" name="enabled" value="{{ 0 if saved else 1 }}"><button class="button secondary full">{{ '✓ Đã lưu · Bỏ lưu' if saved else '☆ Lưu vào bộ sưu tập' }}</button></form>{% endif %}
+        <p class="file-note">Tệp được phục vụ qua hệ thống kiểm tra quyền truy cập. Không có đường dẫn lưu trữ công khai.</p>
+      </div>
+    </aside>
+
+    <article class="reading">
+      <section class="reading-section" aria-labelledby="library-description-title">
+        <h2 id="library-description-title">Về học liệu này</h2>
+        <div class="description">{{ item.description }}</div>
+        {% if item.tags %}<div class="tags" aria-label="Thẻ chủ đề">{% for tag in item.tags %}<a href="{{ url_for('resources.index', tag=tag.name) }}">#{{ tag.name }}</a>{% endfor %}</div>{% endif %}
+      </section>
+      {% if item.rejection_reason and item.status != 'approved' %}<div class="notice">Lý do: {{ item.rejection_reason }}</div>{% endif %}
+      {% if can_edit %}<div class="actions"><a class="button secondary" href="{{ url_for('resources.edit', id=item.id) }}">Sửa thông tin</a><form method="post" action="{{ url_for('resources.delete', id=item.id) }}" data-confirm="Xóa học liệu và tệp? Thao tác này không thể hoàn tác.">{{ action_form.hidden_tag() }}<button class="button danger">Xóa học liệu</button></form></div>{% endif %}
+      {% if current_user.is_authenticated and current_user.is_moderator and item.status in ['pending','approved','hidden'] %}<section class="panel"><h2>Quyết định kiểm duyệt</h2><p class="muted">{% if item.status == 'pending' %}Học liệu đang chờ duyệt — chọn Phê duyệt hoặc Từ chối (nhập lý do khi từ chối).{% elif item.status == 'approved' %}Học liệu đang công khai — chọn Ẩn học liệu và nhập lý do nếu cần gỡ tạm thời.{% else %}Học liệu đang bị ẩn — chọn Khôi phục công khai để hiển thị lại trong thư viện.{% endif %}</p>{% if auto_screen %}<div class="auto-screen {{ 'ok' if auto_screen.allowed else 'flagged' }}" role="status"><div class="auto-screen-head"><span class="auto-screen-label">Kiểm duyệt tự động</span><span class="status {{ 'approved' if auto_screen.allowed else 'rejected' }}">{{ 'ĐẠT · OK' if auto_screen.allowed else auto_screen.label }}</span></div><p>{{ auto_screen.reason }}</p></div>{% endif %}<form method="post" action="{{ url_for('admin.decision', id=item.id) }}">{{ fields(moderation_form) }}</form></section>{% endif %}
+      {% if history %}<details class="panel history"><summary>Lịch sử xử lý học liệu</summary>{% for log in history %}<p>{{ log.created_at|vntime }} · {{ log.moderator.username }} · {{ log.action }}<br>{{ log.reason }}</p>{% endfor %}</details>{% endif %}
+      {% if item.status == 'approved' %}{{ comments_block(comments, comment_form, 'resources.comment', item.id) }}{% endif %}
+      <a class="library-back" href="{{ url_for('resources.index') }}">← Quay lại thư viện</a>
+    </article>
+  </div>
+</section>
+{% endblock %}

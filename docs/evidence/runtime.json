@@ -1,0 +1,22 @@
+{
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "mysql": "8.0.46",
+  "table_counts": {
+    "ai_quotas": 4,
+    "categories": 3,
+    "roles": 3,
+    "subjects": 4,
+    "tags": 3,
+    "users": 4,
+    "api_tokens": 6,
+    "posts": 4,
+    "resources": 15,
+    "ai_chunks": 24,
+    "bookmarks": 0,
+    "comments": 0,
+    "moderation_logs": 21,
+    "resource_files": 15,
+    "resource_tags": 27,
+    "downloads": 3
+  }
+}

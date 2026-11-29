@@ -1,0 +1,36 @@
+{
+  "base": "http://127.0.0.1:5000",
+  "anonymous_csv": {
+    "status": 302,
+    "location": "/auth/login?next=%2Fdashboard%2Freport.csv"
+  },
+  "student_demo_csv": {
+    "bytes": 438,
+    "sha256": "ef04bdad6c48808fcd6557707198a40ce7c4a4572bf362143b2273dd8cec43fb"
+  },
+  "student_demo_png": {
+    "bytes": 53219,
+    "sha256": "5cbe1d250385c1233884c601af761d56feb0433ac11a6b7a9f020cbdce6b6315"
+  },
+  "admin_demo_csv": {
+    "bytes": 554,
+    "sha256": "461280638c55911e2b6563a2926ccf33c8f06df8b79d1710f672c87e1878b8b5"
+  },
+  "admin_demo_png": {
+    "bytes": 53714,
+    "sha256": "765ce61c920aeef88ab5ae3f9c4cdf9c90f3973ea6a871d7a68ab2931b5ee218"
+  },
+  "student_rows": 12,
+  "admin_rows": 16,
+  "student_scope": "Học liệu của tôi",
+  "admin_scope": "Toàn hệ thống",
+  "png": {
+    "format": "PNG",
+    "size": [
+      1800,
+      750
+    ],
+    "software": "TechHub Learning / Matplotlib",
+    "colors": 258
+  }
+}

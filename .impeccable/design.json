@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T21:12:00+07:00",
+  "title": "Design System: TechHub Learning",
+  "extensions": {
+    "colorMeta": {
+      "correction-blue": {
+        "role": "primary",
+        "displayName": "Correction Blue",
+        "canonical": "#1d4ed8",
+        "tonalRamp": ["#08163c", "#112d7e", "#1a45bf", "#1d4ed8", "#325fdc", "#6d8de6", "#a9bbf0", "#e4eafa"]
+      },
+      "correction-red": {
+        "role": "secondary",
+        "displayName": "Correction Red",
+        "canonical": "#c22a2a",
+        "tonalRamp": ["#360c0c", "#711818", "#ac2525", "#c22a2a", "#c83e3e", "#d87676", "#e8aeae", "#f8e5e5"]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Review Amber",
+        "canonical": "#8f5200",
+        "tonalRamp": ["#281700", "#533000", "#7f4900", "#8f5200", "#9a6218", "#b7905b", "#d4bd9e", "#f2eae0"]
+      },
+      "highlighter": {
+        "role": "tertiary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#ffe45c",
+        "tonalRamp": ["#47401a", "#958536", "#e2ca51", "#ffe45c", "#ffe76b", "#ffee96", "#fff5c1", "#fffceb"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#121a26",
+        "tonalRamp": ["#05070b", "#0a0f16", "#101722", "#121a26", "#28303a", "#666c73", "#a4a8ac", "#e3e4e5"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#eef1f4",
+        "tonalRamp": ["#434344", "#8b8c8e", "#d3d5d8", "#eef1f4", "#f0f2f5", "#f4f6f8", "#f9fafb", "#fdfdfe"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page and hero headlines only, one per screen." },
+      "headline": { "displayName": "Headline", "purpose": "Section openings, article titles, panel titles." },
+      "title": { "displayName": "Title", "purpose": "Catalog-row titles, subject names, comment headers." },
+      "body": { "displayName": "Body", "purpose": "Reading copy, capped at 68ch for descriptions and 72ch for prose." },
+      "label": { "displayName": "Label / Metadata", "purpose": "Generated data only: counts, dates, extensions, status, ranks." },
+      "button": { "displayName": "Button", "purpose": "Action labels in the humanist body face." }
+    },
+    "shadows": [
+      {
+        "name": "sheet-rest",
+        "value": "0 1px 0 rgba(18, 26, 38, 0.04), 0 18px 38px -22px rgba(18, 26, 38, 0.34)",
+        "purpose": "The hero binder sheet and the form panel: pages resting on the desk."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0 2px 0 rgba(18, 26, 38, 0.05), 0 24px 46px -24px rgba(18, 26, 38, 0.32)",
+        "purpose": "Folder tabs on hover, paired with translateY(-3px)."
+      }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0.7, 0.3, 1)", "purpose": "Every color, border, and transform transition." },
+      { "name": "fast", "value": "140ms", "purpose": "State-change duration; nothing in the system animates longer." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1080px" },
+      { "name": "medium", "value": "980px" },
+      { "name": "compact", "value": "680px" },
+      { "name": "narrow", "value": "420px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled action; turns correction blue on hover.",
+      "html": "<button class=\"ds-btn-primary\">Gửi học liệu</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--ink, #121a26); border-radius: 2px; background: var(--ink, #121a26); color: var(--paper, #eef1f4); font: 600 13.5px/1.15 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.005em; white-space: nowrap; cursor: pointer; transition: background-color 140ms cubic-bezier(0.2, 0.7, 0.3, 1), border-color 140ms cubic-bezier(0.2, 0.7, 0.3, 1), color 140ms cubic-bezier(0.2, 0.7, 0.3, 1); } .ds-btn-primary:hover { background: var(--blue, #1d4ed8); border-color: var(--blue, #1d4ed8); color: #fff; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--blue, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action that inverts to ink on hover.",
+      "html": "<button class=\"ds-btn-secondary\">Tải học liệu</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--rule-strong, #a9b4c2); border-radius: 2px; background: transparent; color: var(--ink, #121a26); font: 600 13.5px/1.15 'Segoe UI', system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; } .ds-btn-secondary:hover { background: var(--ink, #121a26); border-color: var(--ink, #121a26); color: var(--paper, #eef1f4); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--blue, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "White ruled field on a hairline border with a blue focus halo.",
+      "html": "<label class=\"ds-field\"><span>Tên học liệu</span><input class=\"ds-input\" type=\"text\" placeholder=\"Ví dụ: Flask từ cơ bản đến triển khai\"></label>",
+      "css": ".ds-field { display: block; font: 400 16px/1.7 'Segoe UI', system-ui, sans-serif; color: var(--ink, #121a26); } .ds-field > span { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; } .ds-input { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--rule-strong, #a9b4c2); border-radius: 2px; background: var(--sheet, #fff); color: var(--ink, #121a26); font: 400 15px/1.5 'Segoe UI', system-ui, sans-serif; } .ds-input::placeholder { color: var(--ink-3, #5f6b7c); } .ds-input:focus { border-color: var(--blue, #1d4ed8); box-shadow: 0 0 0 3px var(--blue-tint, #e2eaff); outline: none; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Flat nav item whose 2px underline carries hover and active state.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Trang chủ</a><a class=\"ds-nav-link is-active\" href=\"#\">Thư viện</a><a class=\"ds-nav-link ds-nav-ai\" href=\"#\">Trợ lý AI</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 7px; border-bottom: 1px solid var(--ink, #121a26); } .ds-nav-link { padding: 9px 12px; border-bottom: 2px solid transparent; color: var(--ink-2, #35435a); font: 600 13.5px/1.2 'Segoe UI', system-ui, sans-serif; text-decoration: none; } .ds-nav-link:hover { color: var(--ink, #121a26); border-bottom-color: var(--rule-strong, #a9b4c2); background: var(--paper-deep, #e3e9ef); } .ds-nav-link.is-active { color: var(--ink, #121a26); border-bottom-color: var(--ink, #121a26); } .ds-nav-ai { color: var(--ink, #121a26); }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Monospace verdict label, tinted, never a solid fill.",
+      "html": "<span class=\"ds-status approved\">Đã duyệt</span> <span class=\"ds-status pending\">Chờ duyệt</span> <span class=\"ds-status rejected\">Từ chối</span>",
+      "css": ".ds-status { display: inline-block; padding: 4px 7px 3px; border: 1px solid currentColor; border-radius: 1px; font: 600 9.5px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; vertical-align: middle; } .ds-status.approved { color: var(--blue, #1d4ed8); background: var(--blue-tint, #e2eaff); } .ds-status.pending { color: var(--amber, #8f5200); background: var(--amber-tint, #fff1d4); } .ds-status.rejected { color: var(--red-deep, #8f1d1d); background: var(--red-tint, #fbe9e7); }"
+    },
+    {
+      "name": "Catalog Row",
+      "kind": "card",
+      "description": "The library's signature row: extension tile, typed metadata, display title, footer.",
+      "html": "<article class=\"ds-row\"><span class=\"ds-ext\" aria-hidden=\"true\">PDF</span><div class=\"ds-row-main\"><div class=\"ds-meta\"><span>Lập trình</span><span>Flask</span></div><h3 class=\"ds-row-title\"><a href=\"#\">SQLAlchemy và migration</a></h3><p class=\"ds-row-desc\">Ánh xạ đối tượng Python sang bảng quan hệ và quản lý lịch sử thay đổi schema.</p><div class=\"ds-row-foot\"><span class=\"ds-owner\">Sinh viên TechHub</span><span class=\"ds-size\">PDF · 842 KB</span><span class=\"ds-go\">Xem học liệu →</span></div></div></article>",
+      "css": ".ds-row { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 16px; padding: 22px 0 20px; border-top: 1px solid var(--ink, #121a26); font-family: 'Segoe UI', system-ui, sans-serif; } .ds-ext { display: grid; place-items: center; align-self: start; height: 34px; border: 1px solid var(--rule-strong, #a9b4c2); border-top: 3px solid var(--ink, #121a26); background: var(--sheet-2, #f6f8fa); color: var(--ink-2, #35435a); font: 600 9.5px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.05em; } .ds-meta { display: flex; gap: 10px; margin-bottom: 7px; color: var(--ink-3, #5f6b7c); font: 600 9.5px/1.3 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.09em; text-transform: uppercase; } .ds-meta span + span::before { content: '·'; margin-right: 10px; color: var(--rule-strong, #a9b4c2); } .ds-row-title { margin: 0 0 8px; font: 600 1.16rem/1.28 Bahnschrift, 'Segoe UI', sans-serif; letter-spacing: -0.018em; } .ds-row-title a { color: var(--ink, #121a26); text-decoration: none; } .ds-row-title a:hover { color: var(--blue, #1d4ed8); } .ds-row-desc { margin: 0 0 12px; color: var(--ink-3, #5f6b7c); font-size: 13.5px; line-height: 1.6; } .ds-row-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--ink-3, #5f6b7c); font-size: 12px; } .ds-owner { color: var(--ink-2, #35435a); font-weight: 600; } .ds-size { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 11px; } .ds-go { margin-left: auto; color: var(--ink, #121a26); font: 600 9.5px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.09em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Approval Stamp",
+      "kind": "custom",
+      "description": "Double-ruled, rotated verdict mark used only where a moderation decision exists.",
+      "html": "<span class=\"ds-stamp\">Đã duyệt</span>",
+      "css": ".ds-stamp { display: inline-block; padding: 7px 11px 6px; border: 1px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; color: var(--red, #c22a2a); font: 600 10px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-2.4deg); white-space: nowrap; } .ds-stamp.is-approved { color: var(--blue, #1d4ed8); }"
+    },
+    {
+      "name": "Folder Tab Card",
+      "kind": "card",
+      "description": "Subject card shaped like a manila folder with an 86px tab and a hover lift.",
+      "html": "<a class=\"ds-folder\" href=\"#\"><span class=\"ds-folder-tab\">MÔN HỌC</span><span class=\"ds-folder-body\"><strong>Lập trình Python</strong><span>Xem 24 học liệu →</span></span></a>",
+      "css": ".ds-folder { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 146px; margin-top: 21px; padding: 24px 20px 18px; border: 1px solid var(--rule-strong, #a9b4c2); border-radius: 0 2px 2px 2px; background: var(--sheet, #fff); color: var(--ink, #121a26); text-decoration: none; transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease; } .ds-folder::before { content: ''; position: absolute; top: -21px; left: -1px; width: 86px; height: 20px; border: 1px solid var(--rule-strong, #a9b4c2); border-bottom: 0; border-radius: 2px 2px 0 0; background: var(--sheet, #fff); } .ds-folder-tab { position: absolute; top: -21px; left: 0; display: grid; place-items: center; width: 86px; height: 20px; color: var(--ink-3, #5f6b7c); font: 600 9.5px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.12em; } .ds-folder-body strong { display: block; font: 600 1.32rem/1.15 Bahnschrift, 'Segoe UI', sans-serif; letter-spacing: -0.025em; } .ds-folder-body span { display: inline-block; margin-top: 12px; color: var(--ink-3, #5f6b7c); font: 600 10px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; } .ds-folder:hover { border-color: var(--ink, #121a26); transform: translateY(-3px); box-shadow: 0 2px 0 rgba(18, 26, 38, 0.05), 0 24px 46px -24px rgba(18, 26, 38, 0.32); } .ds-folder:hover::before { border-color: var(--ink, #121a26); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked-Up Handout",
+    "overview": "TechHub looks like a week of coursework on one desk: a photocopied handout, a sheet of graph paper, a library catalog card, a red pen someone used to correct a claim, and a highlighter run over the one sentence that matters. The interface is paper, not glass. Every screen is a document being read, annotated, approved, or filed — because the product's job is to move study material through a human review process and into a shared library.\n\nThe world is dense and frontal. Information sits in ruled bands and catalog rows rather than floating cards; headings are set in a condensed technical face; metadata is stamped in monospace; index numbers, section numerals, and file extensions behave like marks on a printed page. White sheets sit on a cool grey paper ground, and the only saturated colors are the ones a person would physically add: blue pen for links and focus, red pen for stamps and corrections, amber for a pending decision, yellow for a highlighter.\n\nNothing is polished for its own sake. Sheets are flat at rest, rules are hairlines, corners are nearly square, and motion is a 140 ms state change. The reward for craft goes into composition and typography — punched holes, folder tabs, double-ruled approval stamps, worksheet-lined textareas — not into gloss.",
+    "keyCharacteristics": [
+      "Paper-and-ink material: cool grey ground, white sheets, near-black ink.",
+      "Document composition: numbered sections, ruled bands, catalog rows, index numerals.",
+      "Annotation color discipline: blue and red are marks, never fills.",
+      "Technical type: condensed display, humanist body, monospace metadata only.",
+      "Flat at rest; depth appears only when a sheet is lifted.",
+      "Near-square geometry: 2px radius, 1px rules, tab notches, punched holes."
+    ],
+    "rules": [
+      { "name": "The Annotation Rule", "body": "Blue and red are marks made on paper, never paper themselves. A screen may use blue or red as a fill only for a status chip or a focus halo smaller than 40px tall; everything else stays ink on sheet.", "section": "colors" },
+      { "name": "The One Highlighter Rule", "body": "Yellow appears at most once per screen, on at most one phrase. Its scarcity is what makes it read as a decision about what matters.", "section": "colors" },
+      { "name": "The Typed-Metadata Rule", "body": "Monospace is a material, not a style. It may only carry data the system generated or the user typed into a form — dates, counts, extensions, status, IDs, ranks. Never set a sentence, a description, or a marketing line in it.", "section": "typography" },
+      { "name": "The Two-Line Rule", "body": "A heading never exceeds two lines at its viewport's size. If it would, shorten the copy; do not shrink the type below the clamp floor.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Rows, cards, notices, chips, and panels are flat by default. A shadow is allowed only on a sheet that physically lifts off the desk, and only two shadow recipes exist.", "section": "elevation" },
+      { "name": "The No-Halo Rule", "body": "Never a symmetric blur, colored glow, gradient text, or blurred decoration. If a shadow does not imply a light source above the page, it does not belong.", "section": "elevation" },
+      { "name": "The Hairline Rule", "body": "A border is a line, not a frame. 1px everywhere; 2px only under an active nav item or a search line; 3px only as a structural top edge on a form panel or file tile. No border radius above 2px anywhere.", "section": "shape" }
+    ],
+    "dos": [
+      "Do keep the page on the graph-paper ground; let white sheets carry content.",
+      "Do open sections with a numbered ruled head and close lists with a 1px ink or rule line.",
+      "Do set counts, dates, extensions, ranks, and status in Cascadia Mono at 9.5–11px with 0.09em tracking.",
+      "Do use the 2px radius and 1px hairline as the default geometry; reserve 3px only for structural top edges.",
+      "Do keep blue and red as annotation: links, focus, status, stamps, danger.",
+      "Do let one highlighter phrase and one stamp carry emphasis per screen.",
+      "Do describe states in Vietnamese copy exactly as the product does (Đã duyệt, Chờ duyệt, Từ chối, Đã ẩn)."
+    ],
+    "donts": [
+      "Don't introduce gradient text, colored glows, blurred decorative shapes, or glassmorphism.",
+      "Don't nest a card inside a card, or put a shadow on a row, chip, or notice.",
+      "Don't use offset hard shadows, thick decorative borders, or radii above 2px.",
+      "Don't set sentences, descriptions, or headings in monospace.",
+      "Don't use yellow as a background, button fill, or status color.",
+      "Don't add an eyebrow/kicker label above a heading; the section numeral and rule already do that job.",
+      "Don't replace the system faces with a downloaded webfont; the offline lab image must render identically."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+# Quyết định kỹ thuật
+
+1. App Factory + 7 Blueprint (6 core + ai); dùng SQLAlchemy 2-style `select`, không sao chép Flasky cũ. Model chung trong một module để dễ đọc quan hệ; service riêng cho upload/permission/moderation/email/query.
+2. Runtime MySQL 8 + PyMySQL. MySQL80 sẵn có đang chạy nhưng không được cung cấp thông tin đăng nhập. Tạo instance độc lập trên `127.0.0.1:13307`, data `.local/mysql-data`, database `techhub_learning` và `techhub_test`, mật khẩu ngẫu nhiên. Không thay đổi service MySQL80, account hay database hiện có.
+3. Guest được tải học liệu approved. Owner xem/tải pending của mình; Moderator/Admin xem hàng chờ. Sửa approved → pending; hidden chỉ admin được mở lại qua sửa. Xóa mềm metadata, xóa bytes sau commit, giữ audit/download.
+4. Mỗi học liệu có một file. Sửa metadata không thay file; muốn thay file: xóa học liệu và tạo bản mới. Tên lưu UUID; upload ở ngoài static; đọc cấu trúc PDF/OOXML; giới hạn tệp 10 MiB, request 11 MiB, archive giải nén tối đa 40 MiB.
+5. Một lượt tải = server chấp nhận GET và bắt đầu trả file 200; không hứa xác minh client tải xong. HEAD, thiếu file, sai quyền không đếm. Download không hỗ trợ range, tránh cộng lượt cho từng chunk.
+6. API tách auth khỏi session: chỉ Bearer token random, DB lưu SHA-256, hết hạn 1 giờ, revoke; thay mật khẩu/khóa tài khoản tăng session_version để thu hồi phiên và token.
+7. Mail console dùng Flask-Mail với suppress_send, xuất liên kết ra terminal. Có test capture message. Không gọi console là SMTP đã gửi. URL reset dùng PUBLIC_BASE_URL, không lấy Host header từ khách.
+8. Bootstrap/Chart.js tải phiên bản cố định kèm license, phục vụ local để demo offline. CSS/JS ngoài trang và CSP self. Markdown sanitize bằng bleach, comment escape bằng Jinja.
+9. Bài viết public ngay khi tác giả chọn; học liệu phải qua kiểm duyệt. Quyền sửa bài: owner/admin, không phải moderator.
+10. AI chỉ bắt đầu sau khi core đã kiểm chứng. Theo yêu cầu bổ sung27/10/2026, dùng OpenRouter `openrouter/free` qua requests; chặn model paid. BM25 thuần Python thay embedding để demo nhỏ, ghi rõ không semantic/hybrid. MySQL thêm ai_chunks/ai_quotas. Có demo không LLM, cloud consent, quota, kiểm nguồn trước/sau network và citation; live đã thành công với khóa thay thế. Không tự fallback paid/demo khi lỗi.
+11. Timestamp UTC naive trong DB, hiển thị UTC+7. Search `contains(autoescape=True)` qua tham số ORM; chưa có full-text hay semantic search.
+12. Tên nhóm, MSSV, tỷ lệ đóng góp và ngày nộp chưa biết: giữ placeholder. Không gán thời gian phát triển hay đóng góp cho sinh viên.
+13. Bổ sung30/10 từ BTTH Chương5–8: xuất CSV/PNG bằng Matplotlib backend `Agg` thay vì chụp canvas Chart.js, vì server phải tạo file thật, không phụ thuộc trình duyệt. Hàm render chỉ nhận số liệu đã phân quyền; route tái dùng `dashboard()`. CSV dùng UTF-8 BOM để Excel mở đúng tiếng Việt và thêm `'` trước nhãn bắt đầu bằng `= + - @` để chống formula injection. `zoneinfo`/`tzdata` thay phép cộng7 giờ cố định, xử lý cả datetime naive UTC và aware. Không thêm Tkinter/wx/PyQt vì đồ án là web Flask; các bài GUI chỉ dùng đối chiếu kỹ thuật.

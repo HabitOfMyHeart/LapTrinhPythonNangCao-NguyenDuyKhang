@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import pagination as pager %}
+{% block content %}
+<section class="container section">
+  <header class="page-head">
+    <div>
+      <h1>{{ title }}</h1>
+      <p>Những ghi chú, kinh nghiệm và góc nhìn được viết bởi chính những người đang học.</p>
+    </div>
+    <div class="page-actions"><a class="button" href="{{ url_for('posts.edit') }}"><span aria-hidden="true">+</span> Viết bài chia sẻ</a></div>
+  </header>
+
+  <div class="posts-toolbar">
+    <form class="inline-search" role="search">
+      <label class="sr-only" for="q">Tìm bài viết</label>
+      <input class="form-control" id="q" name="q" value="{{ request.args.get('q','') }}" placeholder="Tìm trong tiêu đề và nội dung…">
+      <button class="button" type="submit">Tìm kiếm</button>
+    </form>
+    <p class="result-count"><strong>{{ pagination.total }}</strong><span>bài viết</span></p>
+  </div>
+
+  <div class="entries">
+    {% for item in pagination.items %}
+    <article class="entry">
+      <span class="entry-index" aria-hidden="true">{{ '%02d'|format((pagination.page - 1) * pagination.per_page + loop.index) }}</span>
+      <div>
+        <div class="entry-meta"><span>{{ item.subject.name }} · {{ item.category.name }}</span><span>{{ 'Công khai' if item.is_published else 'Bản nháp' }}</span></div>
+        <h2><a href="{{ url_for('posts.detail', id=item.id) }}">{{ item.title }}</a></h2>
+        <p>{{ item.body_html|striptags|truncate(200) }}</p>
+        <div class="entry-foot">
+          <span class="avatar" aria-hidden="true">{{ (item.author.full_name or item.author.username)[:1] }}</span>
+          <strong>{{ item.author.full_name or item.author.username }}</strong>
+          <time datetime="{{ item.created_at.isoformat() }}">{{ item.created_at|vntime }}</time>
+          <a href="{{ url_for('posts.detail', id=item.id) }}">Đọc bài ↗</a>
+        </div>
+      </div>
+    </article>
+    {% else %}
+    <div class="empty-state">
+      <h3>Chưa có bài viết phù hợp</h3>
+      <p>Thử một từ khóa khác, hoặc bắt đầu chia sẻ điều bạn vừa học được.</p>
+      <a class="button" href="{{ url_for('posts.edit') }}">Viết bài đầu tiên</a>
+    </div>
+    {% endfor %}
+  </div>
+  {{ pager(pagination) }}
+</section>
+{% endblock %}

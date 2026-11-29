@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import pagination as pager %}
+{% block content %}
+<section class="container section admin-page">
+  <header class="page-head">
+    <div>
+      <h1>{{ 'Môn học' if kind == 'subjects' else 'Chuyên mục' }}</h1>
+      <p>{{ 'Cấu trúc các môn học dùng để phân loại và tìm kiếm học liệu trong thư viện.' if kind == 'subjects' else 'Các chuyên mục giúp học liệu và bài viết đến đúng người đang cần.' }}</p>
+    </div>
+    <div class="page-actions">
+      <span class="page-count"><strong>{{ pagination.total }}</strong> mục</span>
+      <a class="button" href="{{ url_for('admin.edit_taxonomy', kind=kind) }}"><span aria-hidden="true">+</span> Thêm mới</a>
+    </div>
+  </header>
+  <div class="table-card">
+    <div class="table-card-head"><h2>{{ 'Danh mục môn học' if kind == 'subjects' else 'Danh mục chuyên mục' }}</h2><span>Chỉnh sửa hoặc xóa mục chưa sử dụng</span></div>
+    <div class="table-responsive">
+      <table class="table">
+        <thead><tr><th>Tên</th><th>Slug</th><th>Mô tả</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          {% for item in pagination.items %}
+          <tr>
+            <td><strong>{{ item.name }}</strong></td>
+            <td><code class="table-code">{{ item.slug }}</code></td>
+            <td>{{ item.description }}</td>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <a href="{{ url_for('admin.edit_taxonomy', kind=kind, id=item.id) }}">Sửa</a>
+                <form method="post" action="{{ url_for('admin.delete_taxonomy', kind=kind, id=item.id) }}" data-confirm="Xóa mục này? Mục đang được sử dụng sẽ không thể xóa.">{{ action_form.hidden_tag() }}<button class="text-button danger">Xóa</button></form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager(pagination) }}
+  </div>
+</section>
+{% endblock %}

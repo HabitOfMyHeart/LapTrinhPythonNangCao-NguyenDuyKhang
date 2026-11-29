@@ -1,0 +1,17 @@
+.venv
+.local
+storage
+dist
+docs/reference
+docs/report/rendered
+__pycache__
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+!.env.example
+*.pyc
+*.pyo
+*.log
+.git

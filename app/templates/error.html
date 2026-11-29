@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container error-page">
+  <span class="error-code">{{ code }}</span>
+  <h1>{{ 'Không tìm thấy nội dung' if code == 404 else 'Không thể thực hiện yêu cầu' }}</h1>
+  <p>{{ message }}</p>
+  <a class="button" href="{{ url_for('main.index') }}">← Về trang chủ</a>
+</section>
+{% endblock %}

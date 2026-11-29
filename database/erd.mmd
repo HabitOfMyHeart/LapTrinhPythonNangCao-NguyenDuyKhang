@@ -1,0 +1,155 @@
+erDiagram
+    ai_quotas {
+        VARCHAR key PK
+        INTEGER calls
+        DATETIME last_called_at
+    }
+    categories {
+        INTEGER id PK
+        VARCHAR name
+        VARCHAR slug
+        TEXT description
+    }
+    roles {
+        INTEGER id PK
+        VARCHAR name
+        VARCHAR description
+    }
+    subjects {
+        INTEGER id PK
+        VARCHAR name
+        VARCHAR slug
+        TEXT description
+    }
+    tags {
+        INTEGER id PK
+        VARCHAR name
+        VARCHAR slug
+    }
+    users {
+        INTEGER id PK
+        INTEGER role_id FK
+        VARCHAR username
+        VARCHAR email
+        VARCHAR password_hash
+        VARCHAR full_name
+        TEXT bio
+        BOOLEAN active
+        INTEGER session_version
+        DATETIME created_at
+        DATETIME updated_at
+    }
+    api_tokens {
+        INTEGER id PK
+        INTEGER user_id FK
+        VARCHAR token_hash
+        INTEGER session_version
+        DATETIME expires_at
+        DATETIME revoked_at
+        DATETIME created_at
+    }
+    posts {
+        INTEGER id PK
+        INTEGER author_id FK
+        INTEGER subject_id FK
+        INTEGER category_id FK
+        VARCHAR title
+        VARCHAR slug
+        TEXT body_source
+        TEXT body_html
+        BOOLEAN is_published
+        DATETIME created_at
+        DATETIME updated_at
+    }
+    resources {
+        INTEGER id PK
+        INTEGER owner_id FK
+        INTEGER subject_id FK
+        INTEGER category_id FK
+        VARCHAR title
+        VARCHAR slug
+        TEXT description
+        VARCHAR status
+        VARCHAR rejection_reason
+        DATETIME approved_at
+        INTEGER approved_by FK
+        DATETIME deleted_at
+        DATETIME created_at
+        DATETIME updated_at
+    }
+    ai_chunks {
+        INTEGER id PK
+        INTEGER resource_id FK
+        INTEGER position
+        TEXT text
+        VARCHAR locator
+        VARCHAR revision
+        DATETIME indexed_at
+    }
+    bookmarks {
+        INTEGER user_id PK
+        INTEGER resource_id PK
+        DATETIME created_at
+    }
+    comments {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER post_id FK
+        INTEGER resource_id FK
+        TEXT body
+        BOOLEAN is_hidden
+        DATETIME created_at
+    }
+    moderation_logs {
+        INTEGER id PK
+        INTEGER moderator_id FK
+        INTEGER resource_id FK
+        VARCHAR action
+        VARCHAR reason
+        DATETIME created_at
+    }
+    resource_files {
+        INTEGER id PK
+        INTEGER resource_id FK
+        VARCHAR original_name
+        VARCHAR stored_name
+        VARCHAR mime_type
+        VARCHAR extension
+        INTEGER size_bytes
+        VARCHAR checksum_sha256
+        DATETIME uploaded_at
+    }
+    resource_tags {
+        INTEGER resource_id PK
+        INTEGER tag_id PK
+    }
+    downloads {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER resource_id FK
+        INTEGER resource_file_id FK
+        DATETIME created_at
+    }
+    roles ||--o{ users : "role_id"
+    users ||--o{ api_tokens : "user_id"
+    users ||--o{ posts : "author_id"
+    subjects ||--o{ posts : "subject_id"
+    categories ||--o{ posts : "category_id"
+    users ||--o{ resources : "owner_id"
+    subjects ||--o{ resources : "subject_id"
+    categories ||--o{ resources : "category_id"
+    users ||--o{ resources : "approved_by"
+    resources ||--o{ ai_chunks : "resource_id"
+    users ||--o{ bookmarks : "user_id"
+    resources ||--o{ bookmarks : "resource_id"
+    users ||--o{ comments : "user_id"
+    posts ||--o{ comments : "post_id"
+    resources ||--o{ comments : "resource_id"
+    users ||--o{ moderation_logs : "moderator_id"
+    resources ||--o{ moderation_logs : "resource_id"
+    resources ||--o| resource_files : "resource_id"
+    resources ||--o{ resource_tags : "resource_id"
+    tags ||--o{ resource_tags : "tag_id"
+    users ||--o{ downloads : "user_id"
+    resources ||--o{ downloads : "resource_id"
+    resource_files ||--o{ downloads : "resource_file_id"

@@ -1,0 +1,165 @@
+{
+  "retrieval": "BM25, accent folding, no embeddings; approved resources only",
+  "questions": 12,
+  "hit_at_3": 1.0,
+  "mrr_at_3": 1.0,
+  "no_source_weather": true,
+  "cases": [
+    {
+      "question": "Flask Application Factory và Blueprint tổ chức ứng dụng như thế nào?",
+      "expected_title": "Tổng quan Flask và Application Factory",
+      "expected_resource_id": 1,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 1,
+          "title": "Tổng quan Flask và Application Factory",
+          "score": 18.858911
+        }
+      ]
+    },
+    {
+      "question": "Khóa chính và khóa ngoại bảo đảm toàn vẹn dữ liệu như thế nào?",
+      "expected_title": "Thiết kế cơ sở dữ liệu quan hệ",
+      "expected_resource_id": 2,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 2,
+          "title": "Thiết kế cơ sở dữ liệu quan hệ",
+          "score": 15.288628
+        }
+      ]
+    },
+    {
+      "question": "Flask-WTF bảo vệ CSRF cho biểu mẫu như thế nào?",
+      "expected_title": "Biểu mẫu an toàn với Flask-WTF",
+      "expected_resource_id": 3,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 3,
+          "title": "Biểu mẫu an toàn với Flask-WTF",
+          "score": 12.507252
+        }
+      ]
+    },
+    {
+      "question": "HTTP GET POST PATCH DELETE và JSON có tác dụng gì?",
+      "expected_title": "HTTP REST API và JSON",
+      "expected_resource_id": 4,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 4,
+          "title": "HTTP REST API và JSON",
+          "score": 16.241464
+        }
+      ]
+    },
+    {
+      "question": "PDF DOCX PPTX được kiểm tra định dạng và lưu tệp như thế nào?",
+      "expected_title": "Xử lý tệp và kiểm tra định dạng",
+      "expected_resource_id": 5,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 5,
+          "title": "Xử lý tệp và kiểm tra định dạng",
+          "score": 19.686174
+        }
+      ]
+    },
+    {
+      "question": "SQLAlchemy Alembic migration quản lý thay đổi schema ra sao?",
+      "expected_title": "SQLAlchemy và migration",
+      "expected_resource_id": 6,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 6,
+          "title": "SQLAlchemy và migration",
+          "score": 16.547764
+        }
+      ]
+    },
+    {
+      "question": "Flask-Login quản lý session và mật khẩu Werkzeug ra sao?",
+      "expected_title": "Quản lý phiên đăng nhập",
+      "expected_resource_id": 7,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 7,
+          "title": "Quản lý phiên đăng nhập",
+          "score": 14.434471
+        }
+      ]
+    },
+    {
+      "question": "SMTP Flask-Mail và token khôi phục mật khẩu hoạt động thế nào?",
+      "expected_title": "SMTP và khôi phục mật khẩu",
+      "expected_resource_id": 8,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 8,
+          "title": "SMTP và khôi phục mật khẩu",
+          "score": 19.073381
+        }
+      ]
+    },
+    {
+      "question": "Pytest fixture và Flask test client dùng để làm gì?",
+      "expected_title": "Kiểm thử ứng dụng với pytest",
+      "expected_resource_id": 9,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 9,
+          "title": "Kiểm thử ứng dụng với pytest",
+          "score": 12.3871
+        }
+      ]
+    },
+    {
+      "question": "Jinja2 kế thừa template base và macro như thế nào?",
+      "expected_title": "Jinja2 và kế thừa template",
+      "expected_resource_id": 10,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 10,
+          "title": "Jinja2 và kế thừa template",
+          "score": 16.264201
+        }
+      ]
+    },
+    {
+      "question": "Transaction commit rollback có tác dụng gì?",
+      "expected_title": "Transaction và toàn vẹn dữ liệu",
+      "expected_resource_id": 11,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 11,
+          "title": "Transaction và toàn vẹn dữ liệu",
+          "score": 11.100152
+        }
+      ]
+    },
+    {
+      "question": "Socket TCP timeout kiểm tra kết nối dịch vụ như thế nào?",
+      "expected_title": "Socket và kiểm tra dịch vụ",
+      "expected_resource_id": 12,
+      "rank_at_3": 1,
+      "retrieved": [
+        {
+          "resource_id": 12,
+          "title": "Socket và kiểm tra dịch vụ",
+          "score": 21.67035
+        }
+      ]
+    }
+  ]
+}

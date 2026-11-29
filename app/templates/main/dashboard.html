@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% from 'components/icons.html' import icon %}
+{% block head %}
+<script defer src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+{% block content %}
+{% set metric_meta = {
+  'Học liệu': 'Trong phạm vi bạn quản lý',
+  'Chờ duyệt': 'Đang chờ kiểm duyệt',
+  'Lượt tải': 'Lượt phục vụ tải học liệu',
+  'Đã lưu': 'Học liệu trong bộ sưu tập',
+  'Đã phê duyệt': 'Quyết định phê duyệt',
+  'Đã từ chối': 'Quyết định từ chối',
+  'Tài khoản': 'Tài khoản trong hệ thống',
+  'Bài viết': 'Tổng bài viết trong hệ thống'
+} %}
+{% set role_label = {'user': 'Thành viên', 'moderator': 'Kiểm duyệt viên', 'admin': 'Quản trị viên'}.get(current_user.role.name, current_user.role.name) %}
+<section class="container section">
+  <div class="dash-hero">
+    <div>
+      <h1>Xin chào, {{ current_user.full_name or current_user.username }}<br><span class="hl">{{ 'cùng nhìn lại hệ thống.' if current_user.is_moderator else 'tiếp tục hành trình.' }}</span></h1>
+      <p>{{ 'Theo dõi hoạt động học liệu, kiểm duyệt và đóng góp của cộng đồng trong một góc nhìn.' if current_user.is_moderator else 'Theo dõi hành trình đóng góp, lưu giữ học liệu và chia sẻ điều bạn biết.' }}</p>
+    </div>
+    <div class="dash-hero-actions">
+      <a class="button" href="{{ url_for('resources.create') }}"><span aria-hidden="true">+</span> Chia sẻ học liệu</a>
+      <a class="button secondary" href="{{ url_for('posts.edit') }}">Viết bài chia sẻ</a>
+    </div>
+  </div>
+
+  <div class="dash-toolbar">
+    <p><span class="role-chip">{{ role_label }}</span> Dữ liệu được tổng hợp trực tiếp từ hệ thống TechHub.</p>
+    <div class="d-flex flex-wrap gap-2" aria-label="Tải báo cáo thống kê">
+      <a class="button secondary small" href="{{ url_for('main.dashboard_report', format='csv') }}">Tải số liệu CSV</a>
+      <a class="button secondary small" href="{{ url_for('main.dashboard_report', format='png') }}">Biểu đồ PNG · Matplotlib</a>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    {% for label, value in stats.items() %}
+    <article class="metric">
+      <span class="metric-index">MỤC {{ '%02d'|format(loop.index) }}</span>
+      <p class="metric-label">{{ label }}</p>
+      <strong>{{ value }}</strong>
+      <span class="metric-note">{{ metric_meta.get(label, 'Số liệu tổng hợp') }}</span>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="dashboard-grid">
+    <div>
+      <section class="dash-panel" aria-labelledby="status-chart-title">
+        <div class="dash-panel-head">
+          <div><h2 id="status-chart-title">Trạng thái học liệu</h2><p>Phân bố học liệu theo trạng thái kiểm duyệt.</p></div>
+          <span class="dash-panel-tag">Tổng quan</span>
+        </div>
+        {% if statuses %}
+        <div class="chart-wrap"><canvas id="status-chart" data-labels='{{ statuses.keys()|list|tojson }}' data-values='{{ statuses.values()|list|tojson }}'></canvas></div>
+        <ul class="status-legend">
+          {% for status, value in statuses.items() %}<li><span class="legend-dot {{ status }}" aria-hidden="true"></span><span>{{ status_labels[status] }}</span><strong>{{ value }}</strong></li>{% endfor %}
+        </ul>
+        {% else %}<div class="dash-empty">Chưa có học liệu để thống kê.<br>Hãy chia sẻ học liệu đầu tiên của bạn.</div>{% endif %}
+      </section>
+
+      <section class="dash-panel" aria-labelledby="recent-posts-title">
+        <div class="dash-panel-head">
+          <div><h2 id="recent-posts-title">Bài viết gần đây</h2><p>Những chia sẻ mới nhất từ bạn.</p></div>
+          <a class="dash-panel-tag" href="{{ url_for('posts.mine') }}">Xem tất cả ↗</a>
+        </div>
+        {% if posts %}
+        <ul class="dash-post-list">
+          {% for post in posts %}
+          <li class="dash-post-item">
+            <div class="dash-post-body"><a href="{{ url_for('posts.detail', id=post.id) }}">{{ post.title }}</a><span>{{ post.subject.name }} · {{ post.created_at|vntime }} · {{ 'Công khai' if post.is_published else 'Bản nháp' }}</span></div>
+            <span class="dash-post-arrow" aria-hidden="true">↗</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="dash-empty">Bạn chưa chia sẻ bài viết nào.<br><a class="dash-empty-link" href="{{ url_for('posts.edit') }}">Viết bài đầu tiên {{ icon('arrow') }}</a></div>
+        {% endif %}
+      </section>
+    </div>
+
+    <div>
+      <section class="dash-panel" aria-labelledby="popular-subjects-title">
+        <div class="dash-panel-head">
+          <div><h2 id="popular-subjects-title">Môn học nổi bật</h2><p>Các môn có nhiều học liệu nhất.</p></div>
+          <span class="dash-panel-tag">Xếp hạng</span>
+        </div>
+        {% if popular %}
+        {% set top = popular[0][1] if popular[0][1] else 1 %}
+        <div class="rank-list">
+          {% for name, count in popular %}
+          <div class="rank-row">
+            <span>{{ '%02d'|format(loop.index) }}</span>
+            <div class="rank-main"><div class="rank-label"><span>{{ name }}</span></div><div class="rank-bar"><span style="width: {{ (count / top * 100)|round|int }}%"></span></div></div>
+            <strong>{{ count }}</strong>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}<div class="dash-empty">Chưa có dữ liệu môn học.</div>{% endif %}
+      </section>
+
+      <section class="dash-panel" aria-labelledby="quick-actions-title">
+        <div class="dash-panel-head"><div><h2 id="quick-actions-title">Lối tắt</h2><p>Tiếp tục công việc đang dang dở.</p></div></div>
+        <div class="dash-quick">
+          <a href="{{ url_for('resources.mine') }}">Học liệu của tôi {{ icon('diagonal') }}</a>
+          <a href="{{ url_for('resources.bookmarks') }}">Bộ sưu tập đã lưu {{ icon('diagonal') }}</a>
+          <a href="{{ url_for('posts.mine') }}">Bài viết của tôi {{ icon('diagonal') }}</a>
+          <a href="{{ url_for('ai.assistant') }}">Hỏi trợ lý học tập {{ icon('spark') }}</a>
+          <a href="{{ url_for('auth.profile') }}">Cập nhật hồ sơ {{ icon('arrow') }}</a>
+          {% if current_user.is_moderator %}<a href="{{ url_for('admin.queue') }}">Hàng chờ kiểm duyệt {{ icon('shield') }}</a>{% endif %}
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

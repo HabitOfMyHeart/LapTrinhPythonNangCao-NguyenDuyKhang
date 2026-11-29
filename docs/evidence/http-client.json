@@ -1,0 +1,443 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": {
+        "database": "mysql",
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resources?per_page=2&page=2",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": [
+        {
+          "category_id": 1,
+          "created_at": "2026-11-23T06:29:11Z",
+          "description": "Template base cung cấp bố cục chung. Macro tái sử dụng thành phần. Các trang con mở rộng block nội dung và sử dụng vòng lặp để hiển thị dữ liệu từ database.",
+          "download_url": "/api/v1/resources/10/download",
+          "file": {
+            "name": "hoc-lieu.pdf",
+            "size_bytes": 44455,
+            "type": "pdf"
+          },
+          "id": 10,
+          "owner_id": 3,
+          "status": "approved",
+          "subject_id": 3,
+          "tags": [
+            "python",
+            "học tập"
+          ],
+          "title": "Jinja2 và kế thừa template"
+        },
+        {
+          "category_id": 1,
+          "created_at": "2026-11-23T06:29:11Z",
+          "description": "Pytest dùng fixture chuẩn bị dữ liệu thử độc lập. Flask test client thực hiện HTTP trong tiến trình. Kiểm thử MySQL bổ sung bằng chứng tương thích database thực.",
+          "download_url": "/api/v1/resources/9/download",
+          "file": {
+            "name": "hoc-lieu.pptx",
+            "size_bytes": 28413,
+            "type": "pptx"
+          },
+          "id": 9,
+          "owner_id": 3,
+          "status": "approved",
+          "subject_id": 1,
+          "tags": [
+            "python",
+            "học tập"
+          ],
+          "title": "Kiểm thử ứng dụng với pytest"
+        }
+      ],
+      "meta": {
+        "page": 2,
+        "pages": 6,
+        "per_page": 2,
+        "total": 12
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/me",
+    "status": 401,
+    "expected": 401,
+    "json": {
+      "error": {
+        "code": 401,
+        "message": "Cần Bearer token."
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/tokens",
+    "status": 201,
+    "expected": 201,
+    "json": {
+      "data": {
+        "expires_in": 3600,
+        "token": "[REDACTED]",
+        "token_type": "Bearer"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/tokens",
+    "status": 201,
+    "expected": 201,
+    "json": {
+      "data": {
+        "expires_in": 3600,
+        "token": "[REDACTED]",
+        "token_type": "Bearer"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/subjects",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": [
+        {
+          "id": 2,
+          "name": "Cơ sở dữ liệu",
+          "slug": "co-so-du-lieu"
+        },
+        {
+          "id": 3,
+          "name": "Lập trình Web",
+          "slug": "lap-trinh-web"
+        },
+        {
+          "id": 4,
+          "name": "Mạng máy tính",
+          "slug": "mang-may-tinh"
+        },
+        {
+          "id": 1,
+          "name": "Python nâng cao",
+          "slug": "python-nang-cao"
+        }
+      ],
+      "meta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 9,
+        "total": 4
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/categories",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": [
+        {
+          "id": 1,
+          "name": "Bài giảng",
+          "slug": "bai-giang"
+        },
+        {
+          "id": 3,
+          "name": "Ôn tập",
+          "slug": "on-tap"
+        },
+        {
+          "id": 2,
+          "name": "Thực hành",
+          "slug": "thuc-hanh"
+        }
+      ],
+      "meta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 9,
+        "total": 3
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/posts",
+    "status": 201,
+    "expected": 201,
+    "json": {
+      "data": {
+        "author_id": 3,
+        "body_html": "<p>Bài viết được tạo bằng requests qua mạng TCP/HTTP.</p>",
+        "body_source": "Bài viết được tạo bằng requests qua mạng TCP/HTTP.",
+        "category_id": 1,
+        "id": 7,
+        "is_published": true,
+        "subject_id": 2,
+        "title": "HTTP demo 118550b9"
+      }
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/posts/7",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": {
+        "author_id": 3,
+        "body_html": "<p>Bài viết được tạo bằng requests qua mạng TCP/HTTP.</p>",
+        "body_source": "Bài viết được tạo bằng requests qua mạng TCP/HTTP.",
+        "category_id": 1,
+        "id": 7,
+        "is_published": true,
+        "subject_id": 2,
+        "title": "HTTP demo 118550b9 updated"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/posts",
+    "status": 400,
+    "expected": 400,
+    "json": {
+      "error": {
+        "code": 400,
+        "message": "title: độ dài phải từ 3 đến 200."
+      }
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/posts/7",
+    "status": 204,
+    "expected": 204
+  },
+  {
+    "method": "POST",
+    "path": "/resources",
+    "status": 201,
+    "expected": 201,
+    "json": {
+      "data": {
+        "category_id": 1,
+        "created_at": "2026-11-29T07:12:24Z",
+        "description": "Minh chứng HTTP thật bằng thư viện requests.",
+        "download_url": "/api/v1/resources/14/download",
+        "file": {
+          "name": "http-demo.pdf",
+          "size_bytes": 42810,
+          "type": "pdf"
+        },
+        "id": 14,
+        "owner_id": 3,
+        "status": "pending",
+        "subject_id": 2,
+        "tags": [
+          "http"
+        ],
+        "title": "HTTP upload verification"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resources/14",
+    "status": 404,
+    "expected": 404,
+    "json": {
+      "error": {
+        "code": 404,
+        "message": "Không tìm thấy học liệu."
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/moderation/14/approve",
+    "status": 403,
+    "expected": 403,
+    "json": {
+      "error": {
+        "code": 403,
+        "message": "Cần quyền kiểm duyệt."
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/moderation/14/approve",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": {
+        "category_id": 1,
+        "created_at": "2026-11-29T07:12:24Z",
+        "description": "Minh chứng HTTP thật bằng thư viện requests.",
+        "download_url": "/api/v1/resources/14/download",
+        "file": {
+          "name": "http-demo.pdf",
+          "size_bytes": 42810,
+          "type": "pdf"
+        },
+        "id": 14,
+        "owner_id": 3,
+        "status": "approved",
+        "subject_id": 2,
+        "tags": [
+          "http"
+        ],
+        "title": "HTTP upload verification"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resources?q=HTTP&per_page=1",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": [
+        {
+          "category_id": 1,
+          "created_at": "2026-11-29T07:12:24Z",
+          "description": "Minh chứng HTTP thật bằng thư viện requests.",
+          "download_url": "/api/v1/resources/14/download",
+          "file": {
+            "name": "http-demo.pdf",
+            "size_bytes": 42810,
+            "type": "pdf"
+          },
+          "id": 14,
+          "owner_id": 3,
+          "status": "approved",
+          "subject_id": 2,
+          "tags": [
+            "http"
+          ],
+          "title": "HTTP upload verification"
+        }
+      ],
+      "meta": {
+        "page": 1,
+        "pages": 3,
+        "per_page": 1,
+        "total": 3
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resources/14/download",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "method": "PATCH",
+    "path": "/resources/14",
+    "status": 200,
+    "expected": 200,
+    "json": {
+      "data": {
+        "category_id": 1,
+        "created_at": "2026-11-29T07:12:24Z",
+        "description": "Minh chứng HTTP thật bằng thư viện requests.",
+        "download_url": "/api/v1/resources/14/download",
+        "file": {
+          "name": "http-demo.pdf",
+          "size_bytes": 42810,
+          "type": "pdf"
+        },
+        "id": 14,
+        "owner_id": 3,
+        "status": "pending",
+        "subject_id": 2,
+        "tags": [
+          "http"
+        ],
+        "title": "HTTP edited requires moderation"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resources/14/download",
+    "status": 404,
+    "expected": 404,
+    "json": {
+      "error": {
+        "code": 404,
+        "message": "Không tìm thấy học liệu."
+      }
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/resources/14",
+    "status": 204,
+    "expected": 204
+  },
+  {
+    "method": "DELETE",
+    "path": "/auth/tokens/current",
+    "status": 204,
+    "expected": 204
+  },
+  {
+    "method": "GET",
+    "path": "/me",
+    "status": 401,
+    "expected": 401,
+    "json": {
+      "error": {
+        "code": 401,
+        "message": "Token hết hạn hoặc đã thu hồi."
+      }
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/auth/tokens/current",
+    "status": 204,
+    "expected": 204
+  },
+  {
+    "method": "GET",
+    "path": "/me",
+    "status": 401,
+    "expected": 401,
+    "json": {
+      "error": {
+        "code": 401,
+        "message": "Token hết hạn hoặc đã thu hồi."
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login + dashboard",
+    "status": 200,
+    "expected": 200,
+    "csrf": "verified"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/network",
+    "status": 200,
+    "expected": 200,
+    "tcp_mysql": "verified"
+  }
+]

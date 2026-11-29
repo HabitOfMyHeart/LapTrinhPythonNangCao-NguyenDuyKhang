@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import comments_block with context %}
+{% block content %}
+<article class="container article section">
+  <a href="{{ url_for('posts.index') }}">← Góc chia sẻ</a>
+  <p class="entry-meta">{{ item.subject.name }} · {{ item.category.name }}</p>
+  <h1>{{ item.title }}</h1>
+  <div class="article-byline">
+    <span class="avatar" aria-hidden="true">{{ (item.author.full_name or item.author.username)[:1] }}</span>
+    <div><strong>{{ item.author.full_name or item.author.username }}</strong><span>{{ item.created_at|vntime }} · {{ 'Công khai' if item.is_published else 'Bản nháp' }}</span></div>
+    {% if not item.is_published %}<span class="status pending">Bản nháp</span>{% endif %}
+  </div>
+  <div class="prose">{{ item.body_html|safe }}</div>
+  {% if can_edit %}<div class="actions"><a class="button secondary" href="{{ url_for('posts.edit', id=item.id) }}">Sửa bài viết</a><form method="post" action="{{ url_for('posts.delete', id=item.id) }}" data-confirm="Xóa bài viết này?">{{ action_form.hidden_tag() }}<button class="button danger">Xóa bài viết</button></form></div>{% endif %}
+  {% if item.is_published %}{{ comments_block(comments, comment_form, 'posts.comment', item.id) }}{% endif %}
+</article>
+{% endblock %}

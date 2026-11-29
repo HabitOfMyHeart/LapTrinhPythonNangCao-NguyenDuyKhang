@@ -1,0 +1,46 @@
+@base = http://127.0.0.1:5000/api/v1
+@token = REPLACE_WITH_LOCAL_TOKEN
+
+### Health
+GET {{base}}/health
+
+### Login - điền mật khẩu từ .local/demo_accounts.json, không commit bản đã điền
+POST {{base}}/auth/tokens
+Content-Type: application/json
+
+{"username":"student_demo","password":"REPLACE_LOCALLY"}
+
+### Browse
+GET {{base}}/resources?q=Flask&per_page=1&page=1
+
+### Create post
+POST {{base}}/posts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"Bài thực hành HTTP","body_source":"Nội dung kiểm chứng requests và JSON.","subject_id":1,"category_id":1}
+
+### Replace 1 with returned post ID
+PATCH {{base}}/posts/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"Đã cập nhật bằng PATCH"}
+
+### Revoke
+DELETE {{base}}/auth/tokens/current
+Authorization: Bearer {{token}}
+
+### RAG demo - requires a valid, unrevoked Bearer; no cloud/LLM call
+POST {{base}}/ai/ask
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"question":"Flask-WTF bảo vệ CSRF như thế nào?","provider":"demo"}
+
+### RAG real free model - requires server-side OpenRouter key and explicit consent
+POST {{base}}/ai/ask
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"question":"Flask-WTF bảo vệ CSRF như thế nào?","provider":"openrouter","consent":true}

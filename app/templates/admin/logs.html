@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import pagination as pager %}
+{% block content %}
+{% set action_labels = {'approve': 'Phê duyệt', 'reject': 'Từ chối', 'resubmit': 'Gửi lại duyệt', 'delete': 'Xóa', 'hide': 'Ẩn', 'restore': 'Khôi phục'} %}
+<section class="container section admin-page">
+  <header class="page-head">
+    <div>
+      <h1>Nhật ký kiểm duyệt</h1>
+      <p>Dấu vết các quyết định phê duyệt và từ chối, giúp việc kiểm duyệt minh bạch và có thể tra cứu.</p>
+    </div>
+    <div class="page-actions"><span class="page-count"><strong>{{ pagination.total }}</strong> bản ghi</span></div>
+  </header>
+  <div class="table-card">
+    <div class="table-card-head"><h2>Lịch sử xử lý</h2><span>Mới nhất ở phía trên</span></div>
+    <div class="table-responsive">
+      <table class="table">
+        <thead><tr><th>Thời điểm</th><th>Người thực hiện</th><th>Học liệu</th><th>Hành động</th><th>Lý do</th></tr></thead>
+        <tbody>
+          {% for log in pagination.items %}
+          <tr>
+            <td>{{ log.created_at|vntime }}</td>
+            <td><strong>{{ log.moderator.username }}</strong></td>
+            <td>{{ log.resource.title }}</td>
+            <td><span class="status {{ 'approved' if log.action == 'approve' else 'rejected' if log.action == 'reject' else 'hidden' }}">{{ action_labels.get(log.action, log.action) }}</span></td>
+            <td>{{ log.reason }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager(pagination) }}
+  </div>
+</section>
+{% endblock %}

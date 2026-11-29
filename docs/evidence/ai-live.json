@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-10-26T20:25:36.166261+00:00",
+  "requested_model": "openrouter/free",
+  "http_status": 200,
+  "transport": "real HTTP + HTML session/CSRF + consent",
+  "question": "Flask-WTF bảo vệ CSRF trong biểu mẫu như thế nào?",
+  "status": "PASS",
+  "actual_model": "dots-studio/dots-3-note-preview:free",
+  "answer": "Theo học liệu, Flask-WTF bảo vệ CSRF trong biểu mẫu bằng cách sử dụng CSRF token để bảo vệ các biểu mẫu thay đổi trạng thái [1]. Đồng thời, validation phía máy chủ sẽ kiểm tra dữ liệu trước khi lưu [1]. Ngoài ra, Jinja2 tự động escape văn bản hiển thị [1].",
+  "citation_urls": [
+    "/resources/3"
+  ]
+}

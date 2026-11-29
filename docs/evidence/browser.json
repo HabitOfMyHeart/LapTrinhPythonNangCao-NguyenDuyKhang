@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/",
+    "screenshot": "06-mobile-home.png",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "TechHub",
+    "chart": false
+  },
+  {
+    "path": "/resources",
+    "screenshot": "07-mobile-resources.png",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "TechHub",
+    "chart": false
+  },
+  {
+    "path": "/dashboard",
+    "screenshot": "08-dashboard.png",
+    "width": 1366,
+    "scrollWidth": 1351,
+    "title": "TechHub",
+    "chart": true
+  },
+  {
+    "path": "/resources/new",
+    "screenshot": "04-upload.png",
+    "width": 1366,
+    "scrollWidth": 1351,
+    "title": "TechHub",
+    "chart": false
+  },
+  {
+    "path": "/ai/assistant",
+    "screenshot": "09-ai-assistant.png",
+    "width": 1366,
+    "scrollWidth": 1351,
+    "title": "TechHub",
+    "chart": false
+  },
+  {
+    "path": null,
+    "screenshot": "10-ai-demo-citations.png",
+    "width": 1366,
+    "scrollWidth": 1351,
+    "title": "TechHub",
+    "chart": false
+  },
+  {
+    "path": "/ai/assistant",
+    "screenshot": "11-ai-mobile.png",
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "TechHub",
+    "chart": false
+  }
+]

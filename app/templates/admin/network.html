@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container section admin-page">
+  <header class="page-head">
+    <div>
+      <h1>Kiểm tra kết nối dịch vụ</h1>
+      <p>Kiểm tra TCP tới MySQL và SMTP được cấu hình trên máy chủ. Timeout: 2 giây. Kết nối TCP thành công không đồng nghĩa xác thực hay gửi email thành công.</p>
+    </div>
+  </header>
+  <div class="dash-panel">
+    <div class="dash-panel-head"><div><h2>Sẵn sàng kiểm tra</h2><p>Chạy một lượt kiểm tra ngắn tới các dịch vụ đang cấu hình.</p></div><span class="dash-panel-tag">TCP · 2s</span></div>
+    <form method="post">{{ action_form.hidden_tag() }}<button class="button">Kiểm tra kết nối</button></form>
+  </div>
+  {% if results %}
+  <div class="network-grid">
+    {% for name, result in results %}
+    <article class="network-card"><h2>{{ name }}</h2><p>{{ result }}</p></article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+<article class="ai-exchange">
+  <div class="ai-question"><span class="ai-avatar" aria-hidden="true">B</span><div><strong>BẠN</strong><p>{{ question }}</p></div></div>
+  <div class="ai-response"><div class="ai-response-heading"><span class="ai-avatar assistant-avatar" aria-hidden="true">✦</span><strong>TechHub Assistant</strong></div>
+    <span class="ai-mode">{% if result.mode == 'demo' %}[Chế độ demo – không dùng LLM]{% elif result.mode == 'openrouter' %}AI thật · {{ result.model }}{% elif result.mode == 'general' %}AI thật · {{ result.model }} · Ngoài học liệu{% elif result.mode == 'no_source' %}Demo · Chưa có nguồn phù hợp{% else %}Yêu cầu / nguồn không hợp lệ{% endif %}</span>
+    {% if result.mode == 'general' %}<p class="ai-general-note">Kiến thức chung từ AI, không trích từ học liệu TechHub. Hãy kiểm chứng trước khi sử dụng.</p>{% endif %}
+    <div class="ai-answer">{{ result.text }}</div>
+    {% if result.sources %}<div class="ai-sources"><h2 class="ai-sources-heading">Nguồn được trích dẫn</h2>{% for source in result.sources %}<a class="ai-source" href="{{ source.url }}"><strong>[{{ source.number }}] {{ source.title }} ↗</strong><span>{{ source.location }}</span><p>{{ source.snippet }}</p></a>{% endfor %}</div>{% endif %}
+  </div>
+</article>

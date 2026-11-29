@@ -1,8 +1,8 @@
 # Kiểm tra báo cáo
 
 **Đã tạo thật**:
-- `BAO_CAO_DO_AN_TECHHUB_LEARNING.docx`
-- `BAO_CAO_DO_AN_TECHHUB_LEARNING.pdf`
+- `2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.docx`
+- `2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.pdf`
 
 ## Nguồn và cách tạo
 

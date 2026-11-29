@@ -132,9 +132,9 @@ Test mặc định dùng SQLite in-memory **chỉ cho test**; runtime từ chố
 - `app/`, `config.py`, `wsgi.py`, `migrations/`, `tests/`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`: mã nguồn & cấu hình triển khai.
 - `database/schema.sql`: DDL xuất từ migration; `erd.mmd`, `erd.drawio`, `erd.png`; seed CLI tạo tệp mẫu **thật**, tự biên soạn.
 - `docs/usecase.drawio`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/SOURCE_AUDIT.md`, `docs/AI_RAG.md`.
-- `docs/report/BAO_CAO_DO_AN_TECHHUB_LEARNING.docx` và `.pdf` (14 trang tổng, chương 1–5 = 10 trang); trạng thái định dạng ở `docs/report/VALIDATION.md`.
+- `docs/report/2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.docx` và `.pdf` (14 trang tổng, chương 1–5 = 10 trang); trạng thái định dạng ở `docs/report/VALIDATION.md`.
 - `docs/DEMO_SCRIPT.md`, `docs/TEST_CASES.md`, `docs/RUBRIC_CHECKLIST.md`, `docs/TEAM_CONTRIBUTIONS.md`.
 - GitHub chính thức: `https://github.com/HabitOfMyHeart/LapTrinhPythonNangCao-NguyenDuyKhang`
-- `dist/TECHHUB_LEARNING_SOURCE.zip`: source sạch khi chạy `scripts/package_release.py --smoke`, loại toàn bộ `.env`, `.venv`, `.local`, storage, cache và reference gốc. Bản hiện tại có **180 tệp**, SHA-256/CRC/secret scan trong `dist/RELEASE_VALIDATION.json`.
+- `dist/2374802010212_NguyenDuyKhang_TechHubLearning_MaNguon.zip`: source sạch khi chạy `scripts/package_release.py --smoke`, loại toàn bộ `.env`, `.venv`, `.local`, storage, cache và reference gốc. Bản hiện tại có **180 tệp**, SHA-256/CRC/secret scan trong `dist/RELEASE_VALIDATION.json`.
 
 Không đưa `.local` lên GitHub: chứa MySQL data và mật khẩu demo. Không gửi tài liệu môn học gốc trong ZIP sản phẩm.

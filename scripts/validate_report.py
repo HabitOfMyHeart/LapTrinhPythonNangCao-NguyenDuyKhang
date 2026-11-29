@@ -12,7 +12,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/report"
-path = OUT / "BAO_CAO_DO_AN_TECHHUB_LEARNING.pdf"
+path = OUT / "2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.pdf"
 reader = PdfReader(path)
 texts = [p.extract_text() or "" for p in reader.pages]
 pdf = pdfium.PdfDocument(path)
@@ -46,7 +46,7 @@ for i, text in enumerate(texts, 1):
     ):
         end = i
     print(f"PAGE {i}: {normalized[:115]}")
-docx = Document(OUT / "BAO_CAO_DO_AN_TECHHUB_LEARNING.docx")
+docx = Document(OUT / "2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.docx")
 section = docx.sections[0]
 normal = docx.styles["Normal"]
 defaults = docx.styles.element.xpath("w:docDefaults/w:rPrDefault/w:rPr")

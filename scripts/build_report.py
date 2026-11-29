@@ -646,12 +646,12 @@ def main():
     parser.add_argument(
         "--source",
         type=Path,
-        default=OUT / "BAO_CAO_DO_AN_TECHHUB_LEARNING.docx",
+        default=OUT / "2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.docx",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=OUT / "BAO_CAO_DO_AN_TECHHUB_LEARNING.docx",
+        default=OUT / "2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.docx",
     )
     args = parser.parse_args()
     rebuild_in_place(args.source, args.output)

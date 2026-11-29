@@ -17,7 +17,7 @@ from sqlalchemy.engine import make_url
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-ZIP = DIST / "TECHHUB_LEARNING_SOURCE.zip"
+ZIP = DIST / "2374802010212_NguyenDuyKhang_TechHubLearning_MaNguon.zip"
 TOP_FILES = {
     "README.md",
     "HUONG_DAN_CHAY.md",

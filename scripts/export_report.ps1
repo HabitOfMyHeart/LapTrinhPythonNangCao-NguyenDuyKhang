@@ -1,11 +1,11 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$docx = Join-Path $root 'docs\report\BAO_CAO_DO_AN_TECHHUB_LEARNING.docx'
-$pdf = Join-Path $root 'docs\report\BAO_CAO_DO_AN_TECHHUB_LEARNING.pdf'
+$docx = Join-Path $root 'docs\report\2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.docx'
+$pdf = Join-Path $root 'docs\report\2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.pdf'
 $scratch = Join-Path $env:LOCALAPPDATA ('Temp\opencode\techhub-report-export-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $scratch | Out-Null
-$working = Join-Path $scratch 'BAO_CAO_DO_AN_TECHHUB_LEARNING.docx'
-$workingPdf = Join-Path $scratch 'BAO_CAO_DO_AN_TECHHUB_LEARNING.pdf'
+$working = Join-Path $scratch '2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.docx'
+$workingPdf = Join-Path $scratch '2374802010212_NguyenDuyKhang_TechHubLearning_BaoCao.pdf'
 Copy-Item $docx $working -Force
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
